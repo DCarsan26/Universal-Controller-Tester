@@ -17,7 +17,7 @@ with sync_playwright() as p:
     pg.evaluate("__gp=mk('Rarisimo USB (Vendor: 1234 Product: 5678)',12,10)"); pg.wait_for_timeout(300)
     print(pg.inner_text('#idt'),'|',pg.inner_text('#idn'))
     # asistente: botones en orden i, cruceta por hat, sticks
-    pg.click('#asg'); pg.wait_for_timeout(1100)
+    pg.click('#asg'); pg.wait_for_timeout(1700)
     order=pg.evaluate("Object.keys(__bc.M.c)")
     for k in range(20):
         t=pg.inner_text('#msg')

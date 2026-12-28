@@ -46,7 +46,7 @@ with sync_playwright() as p:
     # el informe con botones manda; el ruido de sticks del otro puerto no
     ev("input(T1,1,[128,128,128,128,15,0]);input(T2,2,[128,128,128,128,15,0]);input(T1,1,[128,128,128,128,31,0]);input(T2,2,[129,127,128,128,15,0])")
     igual(motor('#vB')[0][:3],['Twin',1,1],'el ruido de un stick no cambia de puerto')
-    pg.select_option('#por','1'); igual(motor('#vB')[0][:3],['Twin',2,2],'el puerto elegido a mano tiene prioridad'); pg.select_option('#por','')
+    pg.click('#hopt summary'); pg.select_option('#por','1'); igual(motor('#vB')[0][:3],['Twin',2,2],'el puerto elegido a mano tiene prioridad'); pg.select_option('#por','')
     # otro adaptador: suelta el canal anterior y pide permiso para el nuevo
     ev("pads=[pad('SmartJoy PLUS Adapter (Vendor: 0925 Product: 0005)',0)]"); w(900)
     igual(ev("[T1.opened,T2.opened]"),[False,False],'suelta el adaptador que ya no se usa'); assert pg.is_visible('#hidc')
