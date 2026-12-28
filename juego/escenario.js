@@ -1,6 +1,6 @@
 // Out of Control! · el interior del control: placa, componentes, carcasa y nidos.
 // Medidas en unidades de juego; Chispa mide 1,9. Casi todo es fijo y se fusiona por material.
-import{T,cl,lerp,rnd,dado,TAU,lienzo,normales,grano,material,pieza,junta,hornea,Lote,tubo,caja as caja0,cil,torno}from'./base.js?v=2.0';
+import{T,cl,lerp,rnd,dado,TAU,lienzo,normales,grano,material,pieza,junta,hornea,Lote,tubo,caja as caja0,cil,torno}from'./base.js?v=2.1';
 const caja=(x,y,z,r,s=1)=>caja0(x,y,z,r,s); // en el escenario basta un bisel simple
 export const ORDEN=['up','right','down','left','tri','cir','cro','squ','L1','R1','L2','R2','L3','R3','sel','sta'];
 export const POS={up:[-21,-8.4],down:[-21,-1.6],left:[-24.4,-5],right:[-17.6,-5],tri:[21,-9],cro:[21,-1],squ:[17,-5],cir:[25,-5],L2:[-23,-17.5],L1:[-13,-17.5],R1:[13,-17.5],R2:[23,-17.5],sel:[-5,3.5],sta:[5,3.5],L3:[-11,9],R3:[11,9]};

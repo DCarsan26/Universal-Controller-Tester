@@ -33,15 +33,22 @@ with sync_playwright() as p:
         pg=c.new_page(); pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(init); pg.goto(U); pg.wait_for_timeout(300); return pg
     pg=nueva(); w=pg.wait_for_timeout; ev=pg.evaluate
     def motor(btn):
-        ev('sent.length=0'); pg.click(btn); w(1450); return ev('sent')
+        # las órdenes se repiten mientras el motor gira y la de detener se confirma: aquí interesan los cambios de cada puerto
+        w(400); ev('sent.length=0'); pg.click(btn); w(1750); u={}; r=[]
+        for x in ev('sent'):
+            if u.get(x[2])!=x: r.append(x)
+            u[x[2]]=x
+        return r
     ev("pads=[pad(TW,0),pad(TW,1)]"); w(900)
     assert 'Twin USB Joystick' in pg.inner_text('#mst'); pg.click('#hidc'); w(250)
     igual(ev("filt.filters"),[{'vendorId':0x810,'productId':1}],'pide solo el adaptador en uso')
     igual(ev("[T1.opened,T2.opened]"),[True,True],'abre los dos dispositivos')
-    igual(pg.eval_on_selector_all('#por option','e=>e.map(x=>x.textContent)'),['Automático','Puerto 1 (informe 1)','Puerto 2 (informe 2)'],'ofrece los dos puertos')
-    igual(motor('#vB'),[['Twin',1,1,0,0,127,0],['Twin',1,1,0,0,0,0]],'motor grande en el puerto 1, y se detiene')
+    igual(pg.eval_on_selector_all('#por option','e=>e.map(x=>x.textContent)'),['Automático','Puerto 1 (informe 1)','Puerto 2 (informe 2)','Los dos'],'ofrece los dos puertos')
+    igual(motor('#vB'),[['Twin',1,1,0,0,127,0],['Twin',2,2,0,0,127,0],['Twin',1,1,0,0,0,0],['Twin',2,2,0,0,0,0]],'sin saber cuál es el puerto, vibran los dos, y se detienen')
+    ev("input(T1,1,[128,128,128,128,15,0]);input(T1,1,[128,128,128,128,31,0]);input(T1,1,[128,128,128,128,15,0])")
+    igual(motor('#vB'),[['Twin',1,1,0,0,127,0],['Twin',1,1,0,0,0,0]],'tras un botón en el puerto 1, solo vibra ese, y se detiene')
     igual(motor('#vS'),[['Twin',1,1,0,0,0,127],['Twin',1,1,0,0,0,0]],'motor pequeño en el puerto 1, y se detiene')
-    ev("pads[1].buttons[2]={pressed:true,value:1}"); w(80); ev("pads[1].buttons[2]={pressed:false,value:0}"); w(80)
+    ev("pads[1].buttons[2]={pressed:true,value:1};input(T2,2,[128,128,128,128,15,0]);input(T2,2,[128,128,128,128,79,0])"); w(80); ev("pads[1].buttons[2]={pressed:false,value:0};input(T2,2,[128,128,128,128,15,0])"); w(80)
     igual(motor('#vA'),[['Twin',2,2,0,0,127,127],['Twin',2,2,0,0,0,0]],'al presionar en el puerto 2, vibra el 2')
     # el informe con botones manda; el ruido de sticks del otro puerto no
     ev("input(T1,1,[128,128,128,128,15,0]);input(T2,2,[128,128,128,128,15,0]);input(T1,1,[128,128,128,128,31,0]);input(T2,2,[129,127,128,128,15,0])")

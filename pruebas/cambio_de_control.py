@@ -38,6 +38,6 @@ with sync_playwright() as p:
     # gesto Select + Start
     abrir(); presiona(); est(bot=(1<<8)|(1<<9),ms=2200); ver('Medición nueva' in pg.inner_text('#msg') and vistos()==0,'Select + Start por dos segundos limpia el esquema',(vistos(),pg.inner_text('#msg'))); est(ms=200); ver(vistos()==0,'y soltarlos no los marca')
     # golpecito al encender Analog
-    abrir(); est([0,127,127,127],ms=150); est(ms=150); ev("sent.length=0"); est([131,124,129,126],st=80,ms=400); s=ev("sent"); ver(len(s)==2 and s[0][3]>40 and s[0][4]==127 and s[1][3:]==[0,0],'al encender Analog, un golpecito y se detiene',s)
-    ev("sent.length=0"); est(ms=700); ver(ev("sent.length")==0,'al apagarlo, nada'); est([200,127,127,127],st=80,ms=200); est([131,124,129,126],st=80,ms=900); ev("sent.length=0"); est([220,127,127,127],st=80,ms=200); est([131,124,129,126],st=80,ms=300); ver(ev("sent.length")==0,'mover los sticks no lo repite')
+    abrir(); est([0,127,127,127],ms=150); est(ms=900); ev("sent.length=0"); est([131,124,129,126],st=80,ms=900); s=ev("sent"); ver(sum(any(x[3:]) for x in s)==1 and s[0][3]>40 and s[0][4]==127 and s[1][3:]==[0,0]==s[-1][3:],'al encender Analog, un golpecito y se detiene',s)
+    ev("sent.length=0"); est(ms=700); ver(ev("sent.length")==0,'al apagarlo, nada',ev("sent")); est([200,127,127,127],st=80,ms=200); est([131,124,129,126],st=80,ms=900); ev("sent.length=0"); est([220,127,127,127],st=80,ms=200); est([131,124,129,126],st=80,ms=300); ver(ev("sent.length")==0,'mover los sticks no lo repite')
     b.close(); print('TODO BIEN' if not mal else f'{mal} FALLAS')

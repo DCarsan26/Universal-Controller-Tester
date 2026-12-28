@@ -51,7 +51,7 @@ section,section.w{padding-block:44px}
 #mot .r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#mot .r .x{grid-column:1/-1}
 #mot button{padding:0 6px;font-size:16px;line-height:1.1}#mot label{display:block;font-size:14px;margin-top:10px}
 #mot input[type=range]{width:100%;height:44px;accent-color:#15181c;margin:0}
-#mst{font-size:14px;line-height:1.45;margin-top:8px}
+#mst,#mev{font-size:14px;line-height:1.45;margin-top:8px}#mst+#mev{margin-top:2px}
 #oc{margin-top:26px;background:#1d0c30;color:#f4ead0;border-radius:18px 11px 20px 10px;padding:18px 28px;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:28px;align-items:center}#oc img{width:100%;height:auto;display:block}#oc p{font-size:17px;margin-bottom:14px;max-width:56ch}#oc button.p{background:#b6f02c;border-color:#b6f02c}@media(max-width:560px){#oc{grid-template-columns:1fr;padding:18px}#oc img{max-width:260px}}
 #mot select{width:100%;margin-top:4px;padding:0 10px}
 #ley{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;font-size:14px;line-height:1.35}
@@ -112,15 +112,15 @@ section,section.w{padding-block:44px}
 <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#15181c"/><circle cx="13" cy="13" r="9" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M6 13a7 7 0 0 0 14 0z" fill="#fff" opacity=".6"/></svg>Motor de vibración</li>
 </ul></div>
 
-<div id="mot"><h3>Vibración</h3><p id="mst"></p>
-<button id="hidc" class="p" style="margin-top:10px;width:100%">Conectar canal de vibración</button>
+<div id="mot"><h3>Vibración</h3><p id="mst"></p><p id="mev" hidden></p>
+<button id="hidc" class="p" style="margin-top:10px;width:100%">Conectar vibración</button>
 <div id="mctl"><label for="mi">Fuerza del motor grande: <b class="m" id="miv">255</b></label><input type="range" id="mi" min="0" max="255" value="255">
-<div class="r"><button id="vB">Motor grande</button><button id="vS">Motor pequeño</button><button id="vA">Ambos</button><button id="vW">Barrido</button><button id="vX" class="x">Detener</button></div></div>
+<div class="r"><button id="vB">Motor grande</button><button id="vS">Motor pequeño</button><button id="vA">Ambos</button><button id="vW">Barrido</button><button id="vX">Detener</button><button id="vN">No la siento</button></div></div>
 <details id="hopt"><summary>Opciones del adaptador</summary><div id="adv" style="margin-top:4px"><p>Cada fabricante de adaptadores usa su propio formato para ordenar la vibración. En «Automático» se usa el que corresponde al tuyo. Cámbialo solo si los motores no responden.</p>
 <label for="pro">Formato de vibración</label><select id="pro"></select><label for="por" id="porl">Puerto que vibra</label><select id="por"></select></div></details></div>
 
 <div id="bar"><p id="msg" aria-live="polite">Conecta el control a su adaptador USB y presiona cualquier botón.<small>El navegador no lo muestra hasta que recibe la primera pulsación con esta página a la vista.</small></p>
-<div class="b" id="acts"><button id="go" class="p">Diagnóstico automático</button><button id="gui">Prueba guiada</button><button id="jug">Jugar Out of Control!</button></div>
+<div class="b" id="acts"><button id="hidb" class="p" hidden>Conectar vibración</button><button id="go" class="p">Diagnóstico automático</button><button id="gui">Prueba guiada</button><button id="jug">Jugar Out of Control!</button></div>
 <div class="b" id="live" hidden><button id="b1"></button><button id="b2"></button><button id="bx">Cancelar</button></div>
 <div id="prog" hidden><i></i></div></div>
 <div class="sc" id="sl"><svg viewBox="-112 -112 224 224" aria-hidden="true"></svg><div><b>Stick izquierdo</b><div class="m" id="tl">X –<br>Y –</div><div id="dl"></div></div></div>
@@ -169,7 +169,7 @@ footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 40
 <div id="inf"><div><label>Etiqueta de esta unidad<input id="lab" placeholder="Ej.: DS2 negro n.º 3"></label><label>Notas<textarea id="not" rows="4"></textarea></label><button id="cp" class="p">Copiar informe</button> <span id="cpm" role="status"></span><button id="cpa" hidden style="margin-top:10px">Copiar informe del control anterior</button></div>
 <textarea id="rep" readonly aria-label="Texto del informe"></textarea></div></section>
 <section class="w" id="sg"><div id="lo"><div><h2>Registro</h2><ol id="log"></ol></div><div><h2>Señal cruda</h2><button id="asg">Reasignar botones</button><div id="raw">Sin señal.</div></div></div></section>
-<footer><div class="w"><p>Piloto DualShock 2, versión 2.0 del 28-12-2026. Gráficos del juego: three.js, licencia MIT. Foto: Alphathon, <a href="https://commons.wikimedia.org/wiki/File:DualShock2.png">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, recortada; los gatillos L2 y R2 y las zonas activas son agregados. Asignaciones de botones tomadas de SDL_GameControllerDB; protocolos de vibración, de los controladores HID del kernel de Linux. Los umbrales del diagnóstico son criterios propios de esta herramienta, no especificaciones del fabricante.</p></div></footer>
+<footer><div class="w"><p>Piloto DualShock 2, versión 2.1 del 28-12-2026. Gráficos del juego: three.js, licencia MIT. Foto: Alphathon, <a href="https://commons.wikimedia.org/wiki/File:DualShock2.png">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, recortada; los gatillos L2 y R2 y las zonas activas son agregados. Asignaciones de botones tomadas de SDL_GameControllerDB; protocolos de vibración, de los controladores HID del kernel de Linux. Los umbrales del diagnóstico son criterios propios de esta herramienta, no especificaciones del fabricante.</p></div></footer>
 
 <script>
 {
@@ -231,7 +231,7 @@ const MICOK=!!navigator.mediaDevices?.getUserMedia&&policy('microphone');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)), q8=v=>Math.max(0,Math.min(255,Math.round((v+1)*127.5)));
 const nm=c=>CT[c][0], list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 const pct=(a,p)=>a[Math.min(a.length-1,Math.max(0,Math.round((a.length-1)*p)))];
-const T0=performance.now(), LG=[], VER='2.0 (28-12-2026)';
+const T0=performance.now(), LG=[], VER='2.1 (28-12-2026)';
 let logDirty=true;
 function log(s){LG.unshift(((performance.now()-T0)/1000).toFixed(2).padStart(7)+' s  '+s);LG.length=Math.min(LG.length,80);logDirty=true}
 
@@ -352,7 +352,7 @@ function tick(){
     M.mode=An.see(x,hatOn,btn,t,h?h.v:null);
     if(!btn&&!hatOn)An.note(h?h.x:'ejes '+x.join(' '),t);
     if(M.mode==='d'){An.dpad(x,ST.b);ST.a=[0,0,0,0]}
-    if(o!==M.mode){log(M.mode==='a'?'Analog encendido':'Analog apagado');dirty=true;if(o==='d'&&M.mode==='a'&&!busy&&!jugando&&!Out.big&&!Out.small&&t-An.tap>500){An.tap=t;Out.pulse(130,1,130)}}}
+    if(o!==M.mode){log(M.mode==='a'?'Analog encendido':'Analog apagado');dirty=true;if(o==='d'&&M.mode==='a'&&!busy&&!jugando&&!Out.big&&!Out.small&&t-An.tap>500){An.tap=t;setTimeout(()=>{if(M.mode==='a'&&!busy&&!jugando&&!Out.big&&!Out.small)Out.pulse(150,1,170)},200)}}}
   const r=ST.a.map(q8);
   // Select + Start por dos segundos: medición nueva sin tocar el mouse
   if(!busy&&!jugando&&!sim.on&&ST.b.sel>.3&&ST.b.sta>.3){junto||=t;if(junto>0&&t-junto>1800){junto=-1;limpia('Medición nueva. El esquema quedó limpio.','El informe anterior quedó guardado más abajo.',['sel','sta']);if(Out.ch())Out.pulse(150,1,160)}}else if(junto)junto=0;
@@ -372,47 +372,84 @@ function tick(){
 }
 
 /* ───────── 6. Salida: vibración ───────── */
+// Espera con límite: una orden que el adaptador nunca contesta no puede dejar pegado todo lo que viene después.
+const lim=(p,ms)=>{let t;return Promise.race([p,new Promise((_,r)=>t=setTimeout(()=>r(Object.assign(new Error('el adaptador no contestó en '+(ms/1000).toLocaleString('es-CL')+' s'),{tarde:true})),ms))]).finally(()=>clearTimeout(t))};
 const hx=x=>x.toString(16).padStart(4,'0'),hk=d=>d?hx(d.vendorId)+':'+hx(d.productId):'';
 // Un mismo adaptador puede llegar como varios HIDDevice (en Windows, uno por puerto). Por eso el canal los junta: outs tiene una salida por puerto, con el dispositivo al que pertenece.
-const Hid={dev:null,devs:[],outs:[],n:0,last:'',act:null,raw:new Map(),q:Promise.resolve(),
+const Hid={dev:null,devs:[],outs:[],n:0,last:'',act:null,raw:new Map(),q:Promise.resolve(),no:false,listo:false,pid:null,fuerza:null,
   layout(d){const o={},z=it=>it.reduce((a,i)=>a+i.z*i.n,0),go=c=>{for(const r of c.outputReports||[]){const it=(r.items||[]).map(i=>({z:i.reportSize,n:i.reportCount,k:i.isConstant}));if(it.length&&!(o[r.reportId]&&z(o[r.reportId])>=z(it)))o[r.reportId]=it}(c.children||[]).forEach(go)};d.collections.forEach(go);return Object.entries(o).map(([id,it])=>({dev:d,id:+id,it}))},
   // Por cada informe de entrada: b, bits de botones y cruceta (para saber qué puerto se usa sin confundirse con el ruido de los sticks); v, bits de uso reservado del fabricante.
   masks(d){const o={},pg=i=>(i.usages?.[0]??i.usageMinimum??0)>>>16,go=c=>{for(const r of c.inputReports||[]){if(o[r.reportId])continue;const m={b:[],v:[]};let p=0;for(const i of r.items||[]){const k=i.isConstant?null:pg(i)>=0xff00?'v':i.reportSize<8?'b':null;for(let b=0;b<i.reportSize*i.reportCount;b++,p++)if(k)m[k][p>>3]|=1<<(p&7)}o[r.reportId]=m}(c.children||[]).forEach(go)};d.collections.forEach(go);return o},
   key(){return hk(this.dev)},
   proto(){if(!this.dev||!this.outs.length)return null;const s=store.get('pro.'+this.key(),'');return PR[s]?s:AD[this.key()]?.v||null},
   auto(){const o=this.outs;if(o.includes(this.act)||o.length<2)return o.includes(this.act)?this.act:o[0];const ps=getPads(),n=cur?portOf(ps,ps.find(q=>q.index===cur.index)||cur):0;return o[n-1]||o[0]},
-  report(){const p=$('por').value;return(p!==''&&this.outs[+p])||this.auto()},
+  // A dónde va la orden. En automático, al puerto donde se presionó un botón. Mientras no se sepa cuál es, a los dos.
+  destinos(){const o=this.outs,p=$('por').value;if(this.fuerza)return this.fuerza.filter(x=>o.includes(x));if(p==='x')return o;if(p!==''&&o[+p])return[o[+p]];const g=this.auto();return!g?[]:o.includes(this.act)?[g]:[g,...o.filter(x=>x!==g&&!x.mudo)]},
   // Último informe de entrada del puerto en uso: x, bytes en hexadecimal; v, bits reservados (null si no hay)
   now(){const o=this.dev&&this.auto(),l=o&&this.raw.get(o.dev);if(!l)return null;const k=l[o.id]?o.id:Object.keys(l).length===1?Object.keys(l)[0]:null;return k===null?null:l[k]},
   listen(d){const M=this.masks(d),old={},hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join(' '),keep={};this.raw.set(d,keep);d.oninputreport=e=>{const u=new Uint8Array(e.data.buffer,e.data.byteOffset,e.data.byteLength).slice(),id=e.reportId,p=old[id],m=M[id];old[id]=u;this.n++;const x=hex(u);this.last='#'+id+'  '+x;keep[id]={x,v:m?.v.length?hex(u.map((y,i)=>y&(m.v[i]||0)).slice(m.v.findIndex(Boolean))):null};
     if(p&&u.some((x,i)=>(x^p[i])&(m?.b.length?m.b[i]||0:255))){const mine=this.outs.filter(o=>o.dev===d);this.act=mine.find(o=>o.id===id)||(mine.length===1?mine[0]:null)}}},
   async open(l){const k=hk(l[0]),ok=[];let er;await this.close();
-    for(const d of l)if(hk(d)===k)try{if(!d.opened)await d.open();ok.push(d)}catch(e){er=e;log('HID: no se pudo abrir una parte del adaptador: '+e.message)}
+    for(const d of l)if(hk(d)===k)try{if(!d.opened)await lim(d.open(),4000);ok.push(d)}catch(e){er=e;log('HID: no se pudo abrir una parte del adaptador: '+e.message)}
     if(!ok.length)throw er;
-    this.devs=ok;this.outs=ok.flatMap(d=>this.layout(d)).sort((a,b)=>a.id-b.id);this.dev=this.outs[0]?.dev||ok[0];this.n=0;this.last='';this.act=null;ok.forEach(d=>this.listen(d));
+    this.devs=ok;this.outs=ok.flatMap(d=>this.layout(d)).sort((a,b)=>a.id-b.id);this.dev=this.outs[0]?.dev||ok[0];this.n=0;this.last='';this.act=null;Sal.limpia();ok.forEach(d=>this.listen(d));
     log('Canal HID abierto: '+(this.dev.productName||k)+', '+ok.length+' dispositivo(s), '+this.outs.length+' salida(s)');
-    $('por').innerHTML='<option value="">Automático</option>'+this.outs.map((o,i)=>`<option value="${i}">Puerto ${i+1} (informe ${o.id})</option>`).join('');stat()},
-  async close(){if(!this.dev)return;await Out.stop();const l=this.devs;this.dev=this.act=null;this.devs=[];this.outs=[];this.raw.clear();for(const d of l){d.oninputreport=null;try{await d.close?.()}catch{}}},
+    $('por').innerHTML='<option value="">Automático</option>'+this.outs.map((o,i)=>`<option value="${i}">Puerto ${i+1} (informe ${o.id})</option>`).join('')+(this.outs.length>1?'<option value="x">Los dos</option>':'');stat()},
+  async close(){if(!this.dev)return;const l=this.devs,p=PR[this.proto()],k=this.key(),on=this.outs.filter(o=>o.st===null||o.st?.some(Boolean));Sal.limpia();for(const o of this.outs){o.st=undefined;o.pk=null;o.rep=false}Out.reset();
+    if(p)for(const o of on)for(const v of p.f(0,0,k))try{await lim(o.dev.sendReport(o.id,pack(o.it,v)),300)}catch{}
+    this.dev=this.act=this.fuerza=null;this.devs=[];this.outs=[];this.raw.clear();for(const d of l){d.oninputreport=null;try{await lim(Promise.resolve(d.close?.()),800)}catch{}}},
   // Usa los permisos ya dados: abre el adaptador del control en uso y suelta el anterior si es otro.
-  sync(){if(!HIDOK)return;this.q=this.q.then(async()=>{if(sim.on)return;const l=await navigator.hid.getDevices(),k=cur&&ID.k||hk(l.find(d=>AD[hk(d)])||l[0]),g=l.filter(d=>hk(d)===k);
+  sync(){if(!HIDOK)return;this.listo=!!this.dev;this.q=this.q.then(async()=>{if(sim.on)return;const l=await lim(navigator.hid.getDevices(),4000),k=cur&&ID.k||hk(l.find(d=>AD[hk(d)])||l[0]),g=l.filter(d=>hk(d)===k);
       if(g.length?g.length===this.devs.length&&g.every(d=>this.devs.includes(d)):!k||this.key()===k)return;
-      if(g.length)await this.open(g);else{await this.close();stat()}}).catch(e=>log('HID: '+e.message))},
-  async ask(){const[v,p]=ID.k.split(':').map(x=>parseInt(x,16));const f=ID.k&&!sim.on?[{vendorId:v,productId:p}]:[{usagePage:1,usage:4},{usagePage:1,usage:5}];const l=await navigator.hid.requestDevice({filters:f});if(l.length){const r=this.q.then(()=>this.open(l));this.q=r.catch(()=>{});await r}else say('No se eligió ningún adaptador.','Presiona Conectar canal de vibración, marca el adaptador en la lista y confirma.')},
-  gone(d){if(!this.devs.includes(d))return;this.devs=this.devs.filter(x=>x!==d);this.outs=this.outs.filter(o=>o.dev!==d);this.raw.delete(d);this.dev=this.outs[0]?.dev||this.devs[0]||null;this.act=null;Out.reset();stat()},
-  async send(big,small){const p=PR[this.proto()],o=this.report();if(!p||!o)return;
-    for(const v of p.f(big,small,this.key()))await o.dev.sendReport(o.id,pack(o.it,v))}};
+      if(g.length)await this.open(g);else{await this.close();stat()}}).catch(e=>log('HID: '+e.message)).finally(()=>{this.listo=true;stat()})},
+  // ¿Hay un control sin vibración y el navegador puede dar el permiso?
+  falta(){return HIDOK&&this.listo&&!sim.on&&!!cur&&!this.dev&&!Out.ch()},
+  // Pide el permiso. El navegador solo muestra la lista si viene de un clic, así que requestDevice tiene que ser lo primero que ocurre.
+  ask(callado){return this.pid||=(async()=>{const[v,p]=ID.k.split(':').map(x=>parseInt(x,16)),f=ID.k&&!sim.on?[{vendorId:v,productId:p}]:[{usagePage:1,usage:4},{usagePage:1,usage:5}];let l;
+      try{l=await navigator.hid.requestDevice({filters:f})}catch(e){if(e.name==='SecurityError')return'gesto';throw e}
+      if(!l.length){this.no=true;if(!callado)say('No se eligió ningún adaptador.','Presiona Conectar vibración, marca «'+(ID.name||'tu adaptador')+'» en la lista y confirma.');return'no'}
+      const r=this.q.then(()=>this.open(l));this.q=r.catch(()=>{});await r;this.no=false;
+      if(!callado){Out.pulse(220,1,320);if(!busy&&!jugando)say('Vibración conectada: tu control debería dar un golpe ahora.',(M.mode==='d'?'Si no lo sentiste, enciende ANALOG (luz roja) y vuelve a probar. ':'')+'Si no se mueve, presiona No la siento.')}return'ok'})()
+    .catch(e=>{log('HID: '+e.message);if(!callado&&!jugando)say('No se pudo abrir el canal del adaptador.',e.message);return e.message}).finally(()=>{this.pid=null})},
+  // Aprovecha un clic que ya venía (Jugar, Diagnóstico, Prueba guiada). Si la persona cierra la lista, no insiste.
+  antes(){return this.falta()&&!this.no?this.ask(true):Promise.resolve()},
+  async lista(){if(Out.ch())return true;if(this.falta())await this.ask(true);return!!Out.ch()},
+  gone(d){if(!this.devs.includes(d))return;this.devs=this.devs.filter(x=>x!==d);this.outs=this.outs.filter(o=>o.dev!==d);this.raw.delete(d);this.dev=this.outs[0]?.dev||this.devs[0]||null;this.act=null;Out.reset();stat()}};
+/* Órdenes al adaptador: una a la vez y siempre la más nueva. Si tarda, se saltan las intermedias en vez de hacer fila, pero todo golpe alcanza a salir (pk guarda el máximo pendiente).
+   Con el motor encendido, la orden se repite; la de detener se confirma una vez. Si una no tiene respuesta o es rechazada, el canal se cierra, se vuelve a abrir y se reintenta.
+   En cada salida, st es lo último que aceptó: undefined, nada todavía; null, no se sabe. */
+const Sal={want:[0,0],hilo:null,tm:0,gen:0,n:0,ms:0,max:0,tarde:0,rech:0,reab:0,mal:0,hasta:0,err:'',
+  limpia(){this.gen++;clearTimeout(this.tm);this.want=[0,0];this.hilo=null;this.mal=this.hasta=0;this.err=''},
+  pide(b,s){s=s?1:0;this.want=[b,s];for(const o of Hid.destinos()){const k=o.pk||[0,0];o.pk=[Math.max(k[0],b),Math.max(k[1],s)]}return this.corre()},
+  corre(){if(!this.hilo){const p=this.ciclo().catch(e=>log('Vibración: '+e.message)).finally(()=>{if(this.hilo===p){this.hilo=null;this.luego()}});this.hilo=p}return this.hilo},
+  luego(){clearTimeout(this.tm);const on=this.want.some(Boolean);if(on&&Hid.outs.length||Hid.outs.some(o=>o.rep||o.st?.some(Boolean)||o.st===null&&this.mal<4))this.tm=setTimeout(()=>this.corre(),Math.max(70,this.hasta-performance.now()));else dirty=true},
+  toca(){const D=Hid.destinos(),t=performance.now();for(const o of Hid.outs){const en=D.includes(o),w=en?this.want:[0,0],k=en&&o.pk||[0,0],a=o.st===undefined?[0,0]:o.st||[-1,-1],on=w[0]||w[1];
+      if(!on&&o.st===null&&this.mal>=4)continue;
+      if(k[0]>w[0]&&k[0]>a[0]||k[1]>w[1]&&k[1]>a[1])return{o,v:k};
+      if(w[0]!==a[0]||w[1]!==a[1]||on&&t-o.t>400)return{o,v:w};
+      if(o.rep&&t-o.t>220)return{o,v:w,fin:true}}return null},
+  async ciclo(){const g=this.gen;let q;while(g===this.gen&&(q=this.toca())){const{o,v,fin}=q,p=PR[Hid.proto()];if(!p)return;
+      const f=Math.max((o.t||0)+24,this.hasta)-performance.now();if(f>150)return;if(f>0){await sleep(f);continue}
+      const t=performance.now();o.pk=o.st=null;
+      try{for(const x of p.f(v[0],v[1],Hid.key()))await lim(o.dev.sendReport(o.id,pack(o.it,x)),Math.min(6000,800*2**this.mal));if(g!==this.gen)return;
+        o.st=v;o.t=performance.now();o.rep=!fin&&!v[0]&&!v[1];this.n++;this.ms=o.t-t;this.max=Math.max(this.max,this.ms);if(this.mal)log('El adaptador volvió a aceptar órdenes');this.mal=0;this.err=''}
+      catch(e){if(g!==this.gen)return;o.t=performance.now();await this.falla(o,e)}}},
+  async falla(o,e){e.tarde?this.tarde++:this.rech++;if(o!==Hid.auto()&&!Hid.fuerza&&$('por').value===''){o.mudo=true;o.st=undefined;o.pk=null}else{this.mal++;this.err=e.message;if(this.mal<3)log('Vibración sin respuesta: '+e.message);if(this.mal===2&&!busy&&!jugando)say('El adaptador no responde a la vibración.','Desenchufa su USB, espera unos segundos y vuelve a conectarlo.');if(this.mal>1)this.hasta=performance.now()+Math.min(5000,1000*this.mal)}dirty=true;await this.reabre()},
+  async reabre(){const g=this.gen;this.reab++;for(const d of[...Hid.devs]){try{await lim(Promise.resolve(d.close()),800)}catch{}if(g!==this.gen)return;try{await lim(d.open(),3000)}catch(e){this.err=e.message}if(g!==this.gen)return}},
+  async renueva(){await this.hilo;const p=this.reabre().finally(()=>{if(this.hilo===p){this.hilo=null;this.luego()}});this.hilo=p;return p},
+  // Lo que se sabe de verdad: si el adaptador aceptó la orden. Que el motor gire solo lo puede decir quien tiene el control en la mano.
+  txt(){if(this.err)return'Sin respuesta del adaptador. Reintentando.';if(!this.n)return'';const D=Hid.destinos(),i=D.map(o=>Hid.outs.indexOf(o)+1);return'Última orden aceptada en '+Math.max(1,Math.round(this.ms))+' ms'+(Hid.outs.length>1?', '+(i.length>1?'puertos ':'puerto ')+i.join(' y '):'')+'.'}};
 function pack(items,vals){const bits=items.reduce((a,i)=>a+i.z*i.n,0),u=new Uint8Array(Math.ceil(bits/8));let p=0,k=0;
   for(const i of items)for(let n=0;n<i.n;n++){const v=i.k?0:(vals[k++]??0);for(let b=0;b<i.z;b++,p++)if(b<31&&v>>b&1)u[p>>3]|=1<<(p&7)}return u}
 const Out={big:0,small:0,tm:0,tok:0,
   ch(){if(sim.on)return'sim';if(Hid.proto())return'hid';const a=cur?.vibrationActuator;return a&&(a.playEffect)&&(!a.effects||a.effects.includes('dual-rumble'))?'act':null},
   async set(b,s){this.big=b;this.small=s;$('mB').classList.toggle('run',b>0);$('mS').classList.toggle('run',!!s);$('mB').style.setProperty('opacity',b?.45+.55*b/255:1);
     clearInterval(this.tm);const c=this.ch();
-    try{if(c==='hid')await Hid.send(b,s);
-      else if(c==='act'){const g=()=>cur?.vibrationActuator?.playEffect('dual-rumble',{duration:b||s?400:1,strongMagnitude:b/255,weakMagnitude:s?1:0}).catch(()=>{});g();if(b||s)this.tm=setInterval(g,250)}}
-    catch(e){log('No se pudo enviar la vibración: '+e.message);say('El adaptador rechazó la orden de vibración.',e.message)}},
+    if(c==='hid')await Sal.pide(b,s);
+    else if(c==='act'){const g=()=>cur?.vibrationActuator?.playEffect('dual-rumble',{duration:b||s?400:1,strongMagnitude:b/255,weakMagnitude:s?1:0}).catch(()=>{});g();if(b||s)this.tm=setInterval(g,250)}},
   async pulse(b,s,ms){const k=++this.tok;await this.set(b,s);await sleep(ms);if(k===this.tok)await this.set(0,0)},
-  async stop(){this.tok++;if(this.big||this.small||this.tm)await this.set(0,0)},
-  reset(){this.tok++;clearInterval(this.tm);this.big=this.small=0;$('mB').classList.remove('run');$('mS').classList.remove('run')}};
+  async stop(){this.tok++;if(this.big||this.small||this.tm)await Promise.race([this.set(0,0),sleep(400)])},
+  reset(){this.tok++;clearInterval(this.tm);this.big=this.small=0;Sal.want=[0,0];Sal.corre();$('mB').classList.remove('run');$('mS').classList.remove('run')}};
 
 /* ───────── 7. Barra de instrucciones y pruebas ───────── */
 class Stop extends Error{}
@@ -454,6 +491,17 @@ async function mic(){const s=await navigator.mediaDevices.getUserMedia({audio:{e
 async function measure(ms,m,a,b){rec=[];const d=[],t=performance.now();while(performance.now()-t<ms){guard();prog(a+(b-a)*(performance.now()-t)/ms);if(m)d.push(m.db());await sleep(25)}const R=rec;rec=null;const s=R.length?restStats(R):null;d.sort((x,y)=>x-y);return{j:s?Math.max(...s.ax.map(x=>x.pp)):0,db:d.length?pct(d,.5):null}}
 async function motor(b,s,m,a,z){const off=[],on=[],k=(z-a)/4;for(let i=0;i<2;i++){off.push(await measure(550,m,a+k*2*i,a+k*(2*i+1)));await Out.set(b,s);await wait(250,a+k*(2*i+1),a+k*(2*i+1));on.push(await measure(650,m,a+k*(2*i+1),a+k*(2*i+2)));await Out.set(0,0);await wait(350,a+k*(2*i+2),a+k*(2*i+2))}
   const db=m?Math.min(...on.map(x=>x.db))-Math.max(...off.map(x=>x.db)):null,j=Math.min(...on.map(x=>x.j))-Math.max(...off.map(x=>x.j));return{db,j,hit:(db!==null&&db>6)||j>=3}}
+
+// Cuando la vibración no se siente: prueba cada puerto por separado y luego vuelve a abrir el canal. Quien tiene el control responde con cualquier botón.
+let busca='';
+async function buscaVibra(){const suma=()=>CS.reduce((a,c)=>a+M.c[c].n,0),g=Hid.auto(),O=[g,...Hid.outs.filter(o=>o!==g)],n=O.length+1,nom=o=>'puerto '+(Hid.outs.indexOf(o)+1);busca='';
+  const paso=async(i,t,D)=>{Hid.fuerza=D;say('Intento '+i+' de '+n+': '+t+'.','Los dos motores dan golpes a máxima fuerza. Presiona cualquier botón del control si los sientes.');ask('Los siento','No siento nada');const a=suma(),t0=performance.now();let on=false;
+    try{const r=await until(()=>{const e=performance.now()-t0,q=e%900<600;if(q!==on){on=q;Out.set(q?255:0,q?1:0)}prog((i-1+Math.min(1,e/9000))/n*100);return suma()>a||e>9000});return r==='b1'||suma()>a}finally{ask();await Out.stop();Hid.fuerza=null}};
+  if(M.mode==='d'){say('Enciende ANALOG en el control, con la luz roja prendida.','Es posible que tu adaptador solo mueva los motores en ese modo.');ask('Seguir con ANALOG apagado');await until(()=>M.mode==='a');ask();await wait(400,0,2)}
+  for(let i=0;i<O.length;i++)if(await paso(i+1,O.length>1?nom(O[i]):'canal actual',[O[i]])){if(Hid.outs.length>1&&O[i]!==Hid.auto())$('por').value=Hid.outs.indexOf(O[i]);busca='se sintió en el '+nom(O[i]);log('Vibración: '+busca);return say('Vibración encontrada'+(O.length>1?' en el '+nom(O[i]):'')+'.','Quedó elegida para los botones, las pruebas y el juego.')}
+  await Sal.renueva();if(await paso(n,'canal abierto de nuevo',Hid.outs)){busca='se sintió al abrir de nuevo el canal';log('Vibración: '+busca);return say('Vibración recuperada al abrir de nuevo el canal.','Si vuelve a perderse, copia el informe.')}
+  busca='no se sintió en ningún intento'+(M.mode==='d'?', con Analog apagado':'');log('Vibración: '+busca);dirty=true;
+  say(Sal.err?'El adaptador no contesta las órdenes.':'El adaptador acepta las órdenes, pero no se siente nada.','Desenchufa su USB, espera cinco segundos, conéctalo y prueba otra vez. Si sigue igual, prueba otro control en el mismo adaptador y copia el informe.')}
 
 async function auto(){F.rest=[];F.mot=[];log('Diagnóstico automático');
   const L0=lost;say('Deja el control sobre la mesa y no lo toques.','La medición parte en un instante.');await wait(1800,0,8);
@@ -549,19 +597,19 @@ function stat(){ // identidad y canal de vibración
   let s;const hd=Hid.dev;
   if(!on)s='Se activa al conectar un control.';
   else if(ch==='sim')s='Motores simulados.';
-  else if(ch==='hid')s='Lista para usar.'+(AD[Hid.key()]?.v===Hid.proto()?'':' Formato elegido a mano: '+PR[Hid.proto()].n+'.');
+  else if(ch==='hid')s='Conectada.'+(AD[Hid.key()]?.v===Hid.proto()?'':' Formato elegido a mano: '+PR[Hid.proto()].n+'.');
   else if(ch==='act')s='Lista para usar.';
   else if(hd&&!Hid.outs.length)s='El adaptador no declara ningún canal de salida: no transmite vibración, aunque el control la tenga.';
   else if(hd)s='Canal abierto, pero no conozco el formato de vibración de este adaptador. Elige uno de la lista y prueba los motores.';
-  else if(HIDOK)s='Falta abrir el canal del adaptador. El navegador mostrará una lista: marca «'+ID.name+'» y confirma.';
+  else if(HIDOK)s='Falta un permiso del navegador. Presiona Conectar vibración, marca «'+ID.name+'» en la lista y confirma.';
   else if(HIDAPI)s='Esta ventana bloquea el canal USB que necesita el adaptador. Abre esta página en una pestaña propia del navegador.';
   else s=isSecureContext?'Este navegador no entrega el canal USB (WebHID). Usa Brave, Chrome o Edge en un computador.':'El canal USB exige una dirección que empiece con https.';
-  $('mst').textContent=s;$('hidc').hidden=!(on&&!sim.on&&HIDOK&&!hd&&ch!=='act');$('mctl').style.opacity=ch?1:.5;for(const b of['vB','vS','vA','vW','vX','mi'])$(b).disabled=!ch;
+  $('mst').textContent=s;const fa=Hid.falta();$('hidc').hidden=$('hidb').hidden=!fa;$('go').classList.toggle('p',!fa);$('mctl').style.opacity=ch||fa?1:.5;for(const b of['vB','vS','vA','vW','mi'])$(b).disabled=!ch&&!fa;$('vX').disabled=!ch;$('vN').disabled=ch!=='hid';
   $('hopt').hidden=!(hd&&Hid.outs.length&&!sim.on);if(hd&&Hid.outs.length&&!Hid.proto())$('hopt').open=true;$('pro').value=hd?store.get('pro.'+Hid.key(),''):'';$('por').hidden=$('porl').hidden=Hid.outs.length<2;
   $('mico').hidden=!(ch&&MICOK&&!sim.on);
   $('pick').innerHTML=sim.on?'<option>Simulación</option>':ps.length?ps.map(p=>`<option value="${p.index}"${p.index===sel?' selected':''}>${esc(ident(p.id).name)}${portOf(ps,p)?', puerto '+portOf(ps,p):''}</option>`).join(''):'<option value="">Sin control conectado</option>';
   $('d1').textContent=sim.on&&!sim.bad?'Terminar simulación':'Simular uno sano';$('d2').textContent=sim.on&&sim.bad?'Terminar simulación':'Simular uno con fallas';
-  if(on&&!busy&&$('msg').textContent.startsWith('Conecta el'))say('Control detectado. Parte por el diagnóstico automático.','O presiona libremente: cada botón se marca en el esquema.');
+  if(on&&!busy&&(Hid.listo||sim.on||!HIDOK)&&$('msg').textContent.startsWith('Conecta el'))Hid.falta()?say('Control detectado. Falta conectar su vibración.','Presiona Conectar vibración, marca «'+ID.name+'» en la lista del navegador y confirma.'):say('Control detectado. Parte por el diagnóstico automático.','O presiona libremente: cada botón se marca en el esquema.');
 }
 function render(){dirty=false;const f=all(),bad=new Set(f.filter(x=>x.v==='falla').flatMap(x=>x.c));
   for(const c of CS){const m=M.c[c],sn=m.n>0;el[c].classList.toggle('seen',sn);el[c].classList.toggle('bad',bad.has(c));const e=cell[c];e.className=bad.has(c)?'bad':sn?'seen':'';e.lastChild.textContent=sn?m.n+(m.n>1?' pulsaciones':' pulsación')+(m.bo?', '+m.bo+(m.bo>1?' rebotes':' rebote'):''):notes.none.has(c)?'no responde':'sin probar'}
@@ -580,20 +628,21 @@ function report(f){const d=new Date(),z=x=>String(x).padStart(2,'0'),s=F.stats,L
   if(s&&F.rest.length)L.push('','STICKS EN REPOSO (centro 128)','Izquierdo X '+s.ax[0].med+' Y '+s.ax[1].med+' oscilación '+Math.max(s.ax[0].pp,s.ax[1].pp)+' · Derecho X '+s.ax[2].med+' Y '+s.ax[3].med+' oscilación '+Math.max(s.ax[2].pp,s.ax[3].pp));
   if(sweep)L.push('Motor grande arranca cerca de '+sweep+' de 255');
   if($('not').value)L.push('','NOTAS',$('not').value);
-  L.push('','DATOS TÉCNICOS','Controles visibles: '+(sim.on?'–':getPads().map(p=>p.id+' b'+p.buttons.length+' e'+p.axes.length).join(' | ')||'ninguno')+(gpErr?' · bloqueado: '+gpErr:'')+(self!==top?' · dentro de otra página':''),'Versión: '+VER,'Navegador: '+UA,'WebHID: '+(HIDOK?'disponible':HIDAPI?'bloqueado':'no existe'),'Analog: '+(M.mode==='a'?'encendido':M.mode==='d'?'apagado':'sin confirmar'),'Señal en reposo: '+(An.seen.map(x=>x.t.toFixed(1)+' s '+(x.m==='a'?'encendido':x.m==='d'?'apagado':'?')+' ['+x.h+']').join(' · ')||'–')+' · estado '+(JSON.stringify(An.V)||'–')+' · apagado '+(An.D||'–'),'Vibración: '+(Out.ch()||'sin canal')+(Hid.dev?' · HID '+Hid.key()+' «'+Hid.dev.productName+'» protocolo '+(Hid.proto()||'desconocido')+' dispositivos '+Hid.devs.length+' salidas '+(Hid.outs.map(o=>o.id+':'+o.it.map(i=>i.n+'×'+i.z+(i.k?'c':'')).join('+')).join(' | ')||'ninguna'):''));
+  L.push('','DATOS TÉCNICOS','Controles visibles: '+(sim.on?'–':getPads().map(p=>p.id+' b'+p.buttons.length+' e'+p.axes.length).join(' | ')||'ninguno')+(gpErr?' · bloqueado: '+gpErr:'')+(self!==top?' · dentro de otra página':''),'Versión: '+VER,'Navegador: '+UA,'WebHID: '+(HIDOK?'disponible':HIDAPI?'bloqueado':'no existe'),'Analog: '+(M.mode==='a'?'encendido':M.mode==='d'?'apagado':'sin confirmar'),'Señal en reposo: '+(An.seen.map(x=>x.t.toFixed(1)+' s '+(x.m==='a'?'encendido':x.m==='d'?'apagado':'?')+' ['+x.h+']').join(' · ')||'–')+' · estado '+(JSON.stringify(An.V)||'–')+' · apagado '+(An.D||'–'),'Vibración: '+(Out.ch()||'sin canal')+(Hid.dev?' · HID '+Hid.key()+' «'+Hid.dev.productName+'» protocolo '+(Hid.proto()||'desconocido')+' dispositivos '+Hid.devs.length+' salidas '+(Hid.outs.map(o=>o.id+':'+o.it.map(i=>i.n+'×'+i.z+(i.k?'c':'')).join('+')).join(' | ')||'ninguna'):'')+(Hid.dev?'\nÓrdenes de vibración: '+Sal.n+' aceptadas, última en '+Math.round(Sal.ms)+' ms, máxima '+Math.round(Sal.max)+' ms · sin respuesta '+Sal.tarde+' · rechazadas '+Sal.rech+' · canal reabierto '+Sal.reab+' · destino '+(Hid.destinos().map(o=>o.id).join(' y ')||'–')+(Hid.outs.includes(Hid.act)?' por el último botón':' sin confirmar')+(Sal.err?' · '+Sal.err:''):'')+(busca?'\nBúsqueda de vibración: '+busca:''));
   $('rep').value=L.join('\n')}
-function slow(){if(jugando)return;if(logDirty){$('log').innerHTML=LG.map(l=>`<li>${esc(l)}</li>`).join('')||'<li>Sin eventos.</li>';logDirty=false}
+function slow(){if(jugando)return;{const v=Out.ch()==='hid'?Sal.txt():'';if($('mev').textContent!==v){$('mev').textContent=v;$('mev').hidden=!v}}if(logDirty){$('log').innerHTML=LG.map(l=>`<li>${esc(l)}</li>`).join('')||'<li>Sin eventos.</li>';logDirty=false}
   if(cur)$('raw').textContent='Ejes\n'+cur.axes.map((v,i)=>i+': '+v.toFixed(3)).join('   ')+'\n\nBotones activos\n'+(cur.buttons.map((b,i)=>b.value?i+(b.value<1?' ('+b.value.toFixed(2)+')':''):'').filter(Boolean).join(', ')||'ninguno')+(Hid.dev?'\n\nInforme HID ('+Hid.n+' recibidos)\n'+(Hid.last||'todavía ninguno'):'');else $('raw').textContent='Sin señal.';
   if(dirty)render()}
 
 /* ───────── 10. Acciones ───────── */
-$('go').onclick=()=>run('auto',auto);$('gui').onclick=()=>run('guided',guided);$('asg').onclick=()=>{if(sim.on)return say('La simulación no se puede reasignar.');$('bar').scrollIntoView({block:'center'});run('assign',assign)};
+const conV=(n,f)=>async()=>{if(!busy)await Hid.antes();run(n,f)};$('go').onclick=conV('auto',auto);$('gui').onclick=conV('guided',guided);$('vN').onclick=()=>{$('bar').scrollIntoView({block:'nearest'});run('vibra',buscaVibra)};$('asg').onclick=()=>{if(sim.on)return say('La simulación no se puede reasignar.');$('bar').scrollIntoView({block:'center'});run('assign',assign)};
 // Juego de prueba (juego.js). Usa esta misma lectura del control y este mismo canal de vibración, así que no hay que conectar nada de nuevo.
 $('jug').onclick=async()=>{if(busy||jugando)return;if(sim.on||!cur)return say(sim.on?'El juego necesita un control real.':'Primero conecta un control.',sim.on?'Termina la simulación y conecta uno.':'Presiona cualquier botón para que el navegador lo detecte.');
-  say('Cargando el juego.');let J;try{J=await import('./juego.js?v=2.0')}catch(e){log('Juego: '+e.message);return say('No se pudo cargar el juego.','Revisa tu conexión y vuelve a intentarlo.')}
+  await Hid.antes();if(busy||jugando||!cur)return;
+  say('Cargando el juego.');let J;try{J=await import('./juego.js?v=2.1')}catch(e){log('Juego: '+e.message);return say('No se pudo cargar el juego.','Revisa tu conexión y vuelve a intentarlo.')}
   await Out.stop();jugando=true;document.body.classList.add('jugando');
   const fin=()=>{jugando=false;document.body.classList.remove('jugando');busy=null;Out.stop();dirty=true;stat();say('Volviste al tester.','Las pulsaciones del juego quedaron contadas más abajo.')};
-  const ok=J.abrir({state:()=>ST&&cur&&!sim.on?{b:{...ST.b},a:[...ST.a],dig:M.mode==='d'}:null,count:c=>M.c[c].n,bounce:c=>M.c[c].bo,canRumble:()=>!!Out.ch(),rumble:(b,s)=>Out.set(b,s),lock:v=>{busy=v?'juego':null},end:fin});
+  const ok=J.abrir({state:()=>ST&&cur&&!sim.on?{b:{...ST.b},a:[...ST.a],dig:M.mode==='d'}:null,count:c=>M.c[c].n,bounce:c=>M.c[c].bo,canRumble:()=>!!Out.ch(),rumble:(b,s)=>{Out.set(b,s)},falta:()=>Hid.falta(),conecta:()=>Hid.ask(),mudo:()=>Sal.mal>1,lock:v=>{busy=v?'juego':null},end:fin});
   if(!ok){fin();say('Este navegador no puede mostrar gráficos 3D.','Activa la aceleración por hardware en la configuración del navegador y recarga la página.')}else say('Control detectado.')};
 $('jug2').onclick=()=>{$('bar').scrollIntoView({block:'center'});$('jug').click()};
 $('bx').onclick=()=>{busy='stop'};$('b1').onclick=()=>answer='b1';$('b2').onclick=()=>answer='b2';
@@ -602,10 +651,11 @@ $('pick').onchange=e=>{if(busy||sim.on)return stat();const p=getPads().find(p=>p
 for(const[id,b]of[['d1',false],['d2',true]])$(id).onclick=()=>{if(busy)return;const off=sim.on&&sim.bad===b;Out.reset();sim.on=!off;sim.bad=b;cur=null;sel=null;if(off){ID={k:'',name:''};how='';choose(null);say('Conecta el control a su adaptador USB y presiona cualquier botón.','El navegador no muestra un control hasta que recibe la primera pulsación.')}else{choose({id:'Simulación',index:-1,mapping:'standard',axes:[],buttons:[]});say('Simulación en marcha.','Prueba el diagnóstico automático y la prueba guiada: el control ficticio responde solo.')}};
 $('mi').oninput=e=>{$('miv').textContent=e.target.value;if(Out.big)Out.set(+e.target.value,Out.small)};
 const lv=()=>+$('mi').value;
-$('vB').onclick=()=>{log('Motor grande a '+lv());Out.pulse(lv(),0,1200)};$('vS').onclick=()=>{log('Motor pequeño');Out.pulse(0,1,1200)};$('vA').onclick=()=>{log('Ambos motores');Out.pulse(lv(),1,1200)};
-$('vW').onclick=async()=>{const k=++Out.tok;sweep=null;say('Barrido del motor grande, de 0 a 255.','Presiona Detener apenas empiece a girar y quedará anotado el punto de arranque.');for(let v=0;v<=255;v+=5){if(k!==Out.tok)return;$('mi').value=v;$('miv').textContent=v;await Out.set(v,0);await sleep(140)}if(k===Out.tok)await Out.set(0,0)};
+// Cualquier botón de motor conecta primero la vibración si hace falta.
+const mueve=(n,b,s)=>async()=>{if(!await Hid.lista())return;log(n());Out.pulse(b(),s,1200)};$('vB').onclick=mueve(()=>'Motor grande a '+lv(),lv,0);$('vS').onclick=mueve(()=>'Motor pequeño',()=>0,1);$('vA').onclick=mueve(()=>'Ambos motores',lv,1);
+$('vW').onclick=async()=>{if(!await Hid.lista())return;const k=++Out.tok;sweep=null;say('Barrido del motor grande, de 0 a 255.','Presiona Detener apenas empiece a girar y quedará anotado el punto de arranque.');for(let v=0;v<=255;v+=5){if(k!==Out.tok)return;$('mi').value=v;$('miv').textContent=v;await Out.set(v,0);await sleep(140)}if(k===Out.tok)await Out.set(0,0)};
 $('vX').onclick=()=>{const v=Out.big,w=$('msg').textContent.startsWith('Barrido');if(w&&v){sweep=v;log('El motor grande arranca cerca de '+v);say('Arranque anotado cerca de '+v+' de 255.','Un motor que necesita mucho más que otro igual suele estar sucio o rozando.');dirty=true}Out.stop()};
-$('hidc').onclick=async()=>{try{await Hid.ask()}catch(e){log('HID: '+e.message);say('No se pudo abrir el canal del adaptador.',e.message)}};
+$('hidc').onclick=$('hidb').onclick=()=>Hid.ask();
 $('pro').onchange=e=>{store.set('pro.'+Hid.key(),e.target.value);Out.reset();stat()};
 for(const i of['lab','not']){$(i).value=store.get(i,'');$(i).oninput=e=>{store.set(i,e.target.value);dirty=true}}
 $('mic').checked=store.get('mic',false);$('mic').onchange=e=>store.set('mic',e.target.checked);
@@ -616,7 +666,7 @@ for(const e of['pagehide','blur'])addEventListener(e,()=>{if(!busy)Out.stop()});
 if(HIDOK){let t;navigator.hid.addEventListener('disconnect',e=>Hid.gone(e.device));navigator.hid.addEventListener('connect',()=>{clearTimeout(t);t=setTimeout(()=>Hid.sync(),400)})}
 fresh();stat();Hid.sync();setInterval(poll,4);setInterval(slow,150);setInterval(()=>cur?upd():stat(),700);draw();
 function upd(){for(const d of $('idd').children){const k=d.firstChild.textContent,v=d.lastChild;if(k==='Botón Analog')v.textContent=modeT();if(k==='Presión de los botones')v.textContent=prs();if(k==='Lecturas nuevas por segundo')v.textContent=M.hz?'hasta '+M.hz:'–'}}
-window.__bc={get M(){return M},get F(){return F},all,pack,PR,compile,hat,restStats,restFindings,Hid,Out,sim};
+window.__bc={get M(){return M},get F(){return F},all,pack,PR,compile,hat,restStats,restFindings,Hid,Out,Sal,sim};
 }
 </script>
 </body></html>

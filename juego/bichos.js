@@ -1,5 +1,5 @@
 // Out of Control! · los bichos zombis: modelos, animación por instancias y comportamiento.
-import{T,cl,lerp,rnd,ang,TAU,dado,material,pieza,junta,hornea,tubo,caja,cil,lienzo}from'./base.js?v=2.0';
+import{T,cl,lerp,rnd,ang,TAU,dado,material,pieza,junta,hornea,tubo,caja,cil,lienzo}from'./base.js?v=2.1';
 let DET=.62;const esf=(r=1,a=18,b=12)=>new T.SphereGeometry(r,Math.max(5,Math.round(a*DET)),Math.max(4,Math.round(b*DET))),HU='#e9dfbd',VE='#a9e52c',NE='#140b08';
 export const TIPOS={cucaracha:{n:'Cucaracha zombi',vida:36,pts:50,r:.62},mosca:{n:'Mosca podrida',vida:42,pts:80,r:.72},garrapata:{n:'Garrapata hinchada',vida:85,pts:100,r:.95},reina:{n:'La Reina',vida:1700,pts:2500,r:1.9}};
 

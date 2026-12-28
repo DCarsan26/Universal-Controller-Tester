@@ -1,5 +1,5 @@
 // Out of Control! · efectos: baba, restos, manchas, casquillos, fogonazos, humo y ondas. Todo en depósitos fijos, sin crear objetos durante la partida.
-import{T,cl,rnd,TAU,lienzo,material,pieza,junta,caja,cil}from'./base.js?v=2.0';
+import{T,cl,rnd,TAU,lienzo,material,pieza,junta,caja,cil}from'./base.js?v=2.1';
 const O=new T.Object3D(),C=new T.Color();O.rotation.order='YXZ';
 export function efectos(S,F,patas){
   const inst=(g,m,n,som=false)=>{const x=new T.InstancedMesh(g,m,n);x.instanceMatrix.setUsage(T.DynamicDrawUsage);x.frustumCulled=false;x.castShadow=som;x.receiveShadow=som;O.scale.setScalar(0);O.updateMatrix();for(let i=0;i<n;i++)x.setMatrixAt(i,O.matrix);S.add(x);return x};

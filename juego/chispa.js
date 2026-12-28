@@ -1,6 +1,6 @@
 // Out of Control! · Chispa, la técnica encogida, y sus armas hechas con repuestos.
 // Esqueleto simple por grupos; los brazos se resuelven con cinemática inversa hacia las empuñaduras.
-import{T,cl,lerp,ang,TAU,rnd,suav,material,pieza,junta,tubo,caja,cil,torno}from'./base.js?v=2.0';
+import{T,cl,lerp,ang,TAU,rnd,suav,material,pieza,junta,tubo,caja,cil,torno}from'./base.js?v=2.1';
 const esf=(r=1,a=14,b=10)=>new T.SphereGeometry(r,a,b),cap=(r,l,s=10)=>new T.CapsuleGeometry(r,l,4,s);
 const OV='#f2a516',OV2='#c97a0c',NEG='#1b1c20',PIEL='#b87850',PELO='#e8431f',MOR='#6a34a8',BOTA='#3a2a22',HUE='#ece2c4',MET='#a9b0b4';
 const V3=T.Vector3,AB=new V3(0,-1,0),t1=new V3,t2=new V3,t3=new V3,t4=new V3,q0=new T.Quaternion;

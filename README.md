@@ -22,7 +22,7 @@ Juego de prueba en tercera persona: Chispa, una técnica encogida, limpia de bic
 
 ## Requisitos
 
-Brave, Chrome o Edge en un computador. La vibración por adaptador usa WebHID, que no existe en Firefox, Safari ni en teléfonos.
+Brave, Chrome o Edge en un computador. La vibración por adaptador usa WebHID, que no existe en Firefox, Safari ni en teléfonos. La primera vez el navegador pide elegir el adaptador en una lista, y puede volver a pedirlo al enchufarlo de nuevo.
 
 ## Archivos
 
