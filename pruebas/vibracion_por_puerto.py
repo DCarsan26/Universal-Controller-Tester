@@ -68,5 +68,5 @@ with sync_playwright() as p:
     assert 'WebHID: disponible' in pg.input_value('#rep'), pg.input_value('#rep')
     # dentro de un marco que bloquea el canal
     pg.close(); pg=c.new_page(); pg.goto(U+'ds2.jpg'); pg.evaluate("u=>{const f=document.createElement('iframe');f.src=u;f.allow=\"hid 'none'; gamepad 'none'\";f.style='width:1200px;height:800px';document.body.append(f)}",U); pg.wait_for_timeout(1500)
-    f=pg.frames[1]; igual(f.eval_on_selector('#msg a','e=>e.href'),U,'si la ventana bloquea, enlaza a su propia dirección')
+    f=pg.frames[1]; igual(f.eval_on_selector('#cx a','e=>e.href'),U,'si la ventana bloquea, enlaza a su propia dirección')
     b.close(); print('TODO BIEN')

@@ -6,6 +6,7 @@ Probador de controles de videojuegos en línea. Corre completo en el navegador: 
 
 Qué hace:
 
+- Parte en una pantalla neutra: muestra los controles que detecta y deja explorar los disponibles. En gris, los que se irán sumando.
 - Identifica el adaptador y marca en la foto del control lo que se presiona.
 - Prueba los motores de vibración, incluso en adaptadores de PS2 que el navegador no maneja por sí solo.
 - Corre un diagnóstico automático en reposo y una prueba guiada botón por botón.
@@ -37,6 +38,7 @@ Brave, Chrome o Edge en un computador. La vibración por adaptador usa WebHID, q
 - `index.html`: el tester completo, sin compilación.
 - `juego.js` y `juego/`: el juego. Se carga solo al abrirlo. Modelos, texturas, sonido y música se generan por código.
 - `lib/three.js`: versión reducida de three.js 0.188, con licencia MIT (`lib/three-LICENSE.txt`).
+- `inicio.js`: pantalla de inicio y lista de controles.
 - `ds4.js`: esquema, lectura directa y pruebas del DualShock 4.
 - `ds2.jpg`: foto del DualShock 2. La del DualShock 4 se pide a Wikimedia Commons; si no carga, queda la silueta.
 - `pruebas/`: pruebas automáticas con Playwright y adaptadores simulados.
@@ -45,6 +47,7 @@ Brave, Chrome o Edge en un computador. La vibración por adaptador usa WebHID, q
 
 - Foto del DualShock 4: [Sebastiaan Broekhoven, ITEagle Europe](https://commons.wikimedia.org/wiki/File:Sony_DualShock_4_wireless_controller_for_PlayStation_4_(black)_-_top_view.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), recortada.
 - Protocolo del DualShock 4: `hid-playstation` del kernel de Linux y SDL; tabla de placas, [dualshock-tools](https://github.com/dualshock-tools/dualshock-tools.github.io) (MIT); verificación de la firma, a partir de [WebHID-DS4](https://github.com/hcodes/WebHID-DS4) de Denis Seleznev (MIT); sonido por Bluetooth, [DS4AudioStreamer](https://github.com/nefarius/DS4AudioStreamer) (MIT) y psdevwiki.
+- Fotos de la pantalla de inicio: [Evan-Amos](https://commons.wikimedia.org/wiki/User:Evan-Amos), dominio público, salvo [DualSense](https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png), de Alex Cochrane, CC BY-SA 4.0, y [Xbox Series](https://commons.wikimedia.org/wiki/File:Xbox_Series_Controller_Gold_Shadow_Special_Edition.jpg), de Serhio Magpie, CC BY 4.0. Se piden a Wikimedia Commons.
 - Foto del DualShock 2: [«DualShock2.png»](https://commons.wikimedia.org/wiki/File:DualShock2.png), de Alphathon, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recortada. `ds2.jpg` conserva esa licencia, sea cual sea la del código.
 - Tipografía del juego y base del logo: Slackey, de Font Diner (Sideshow), licencia Apache 2.0 (`juego/medios/slackey-LICENSE.txt`).
 - Asignaciones de botones: SDL_GameControllerDB.

@@ -29,7 +29,7 @@ with sync_playwright() as p:
     print(pg.inner_text('#msg'), pg.evaluate("localStorage.getItem('bc.map.1234:5678')")[:200])
     pg.evaluate("__gp.buttons[0]={pressed:true,value:1}"); pg.wait_for_timeout(80); print('btn0 ->',pg.evaluate("[...document.querySelectorAll('#pad .on')].map(e=>e.dataset.c)")); pg.evaluate("__gp.buttons[0]={pressed:false,value:0}")
     # mic con adaptador conocido
-    pg.evaluate("__gp=null"); pg.wait_for_timeout(200); pg.evaluate("__gp=mk('Twin USB Joystick (Vendor: 0810 Product: 0001)',12,10)"); pg.wait_for_timeout(200)
+    pg.evaluate("__gp=null"); pg.wait_for_timeout(200); pg.evaluate("__bc.ir('ds2')"); pg.wait_for_timeout(200); pg.evaluate("__gp=mk('Twin USB Joystick (Vendor: 0810 Product: 0001)',12,10)"); pg.wait_for_timeout(200)
     pg.click('#hidc'); pg.wait_for_timeout(200); pg.check('#mic'); pg.click('#go')
     pg.wait_for_selector('#b2:not([hidden])',timeout=30000); print(pg.inner_text('#msg')); pg.click('#b2'); pg.wait_for_selector('#acts:not([hidden])',timeout=30000)
     for x in pg.evaluate("__bc.all().map(x=>x.v+' | '+x.t+' | '+x.d)"): print('  ',x)
