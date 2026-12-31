@@ -1,5 +1,5 @@
 // Out of Control! · piezas comunes: matemáticas, texturas dibujadas por código y fusión de geometría.
-import * as T from '../lib/three.js?v=2.1';
+import * as T from '../lib/three.js?v=2.2';
 export{T};
 export const cl=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,k)=>a+(b-a)*k,rnd=(a=1,b=0)=>b+Math.random()*(a-b),TAU=Math.PI*2;
 export const ang=a=>{while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return a};

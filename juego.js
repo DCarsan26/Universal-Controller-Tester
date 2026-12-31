@@ -1,13 +1,13 @@
 // Out of Control! · juego de prueba del Universal Controller Tester.
 // Tercera persona dentro de un control infestado de bichos zombis. Sticks, botones y motores del escenario se mueven con los del control real.
 // Recibe del tester un objeto `io` con la lectura del control y la vibración; no lee el control por su cuenta.
-import{T,cl,lerp,rnd,ang,TAU,suav,lienzo,material,pieza,junta,caja,cil,torno}from'./juego/base.js?v=2.1';
-import{escenario,reflejos,ORDEN,POS,NIDOS}from'./juego/escenario.js?v=2.1';
-import{plaga,geoPata,crea,blancos,piensa,TIPOS}from'./juego/bichos.js?v=2.1';
-import{efectos}from'./juego/fx.js?v=2.1';
-import{chispa,ARMAS}from'./juego/chispa.js?v=2.1';
-import{sonido}from'./juego/sonido.js?v=2.1';
-import{CSS,h,SIM,CONTROLES}from'./juego/interfaz.js?v=2.1';
+import{T,cl,lerp,rnd,ang,TAU,suav,lienzo,material,pieza,junta,caja,cil,torno}from'./juego/base.js?v=2.2';
+import{escenario,reflejos,ORDEN,POS,NIDOS}from'./juego/escenario.js?v=2.2';
+import{plaga,geoPata,crea,blancos,piensa,TIPOS}from'./juego/bichos.js?v=2.2';
+import{efectos}from'./juego/fx.js?v=2.2';
+import{chispa,ARMAS}from'./juego/chispa.js?v=2.2';
+import{sonido}from'./juego/sonido.js?v=2.2';
+import{CSS,h,SIM,CONTROLES}from'./juego/interfaz.js?v=2.2';
 
 const LX=31,LZ=20,GRAV=23,DUR=.46;
 const RONDAS=[
@@ -34,7 +34,7 @@ function fisica(cols){
 const corta=(o,d,c,r)=>{const x=c.x-o.x,y=c.y-o.y,z=c.z-o.z,b=x*d.x+y*d.y+z*d.z,q=b*b-(x*x+y*y+z*z)+r*r;return q<0||b<0?Infinity:Math.max(0,b-Math.sqrt(q))};
 const centro=f=>({x:f.x,y:f.y+(f.k==='mosca'?0:f.k==='reina'?1.35:f.k==='garrapata'?.95:.42),z:f.z});
 
-export function abrir(io){
+export function abrir(io){const NB={sel:io.nombres?.sel?.[0]||'Select',sta:io.nombres?.sta?.[0]||'Start'};
   const raiz=h('div',{id:'jg',role:'dialog','aria-label':'Out of Control!'}),est=h('style');est.textContent=CSS;const cv=h('canvas',{class:'v'});raiz.append(est,cv);
   let ren;try{ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch{return false}
   document.body.append(raiz);const antes=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
@@ -222,7 +222,7 @@ export function abrir(io){
   const opciones=v=>{atras=v;abreMenu('col',[h('h2',{class:'t'},'Opciones')],[...ajustes(),{t:'Volver',f:v}],{ayuda:'← → cambian un ajuste. ○ vuelve. Con la zona muerta en 0 %, un stick con deriva mueve la cámara solo.'})};
   const completa={t:'Pantalla completa',f:()=>{document.fullscreenElement?document.exitFullscreen():raiz.requestFullscreen?.().catch(()=>{})}};
   // qué hace cada botón, con el control real iluminando su línea
-  function controles(v){atras=v;abreMenu('ctl',[h('h2',{class:'t'},'Controles')],[{t:'Volver',f:v}],{ayuda:'Presiona un botón de tu control para ver qué hace. Start vuelve.'});ctl={v,t:0};sale=0;const fila=(k,s)=>{const e=h('div',{class:'li'},h('b',{class:'t'},CONTROLES[k][0]),h('span',{},CONTROLES[k][1]));e.k=k;return e},iz=['L2','L1','dpad','down','L3','lst','sel'],de=['R2','R1','tri','cir','cro','squ','R3','rst','sta'];ctl.e=[...iz,...de].map(k=>fila(k));const g=h('div',{class:'cg'},h('div',{class:'ci'},...ctl.e.slice(0,iz.length)),h('div',{class:'cf'},h('img',{src:'ds2.jpg',alt:'Control DualShock 2'}),h('p',{},'Con Analog apagado, la cruceta te mueve y la cámara te sigue.')),h('div',{class:'cd'},...ctl.e.slice(iz.length)));menu.querySelector('h2').after(g)}
+  function controles(v){atras=v;abreMenu('ctl',[h('h2',{class:'t'},'Controles')],[{t:'Volver',f:v}],{ayuda:'Presiona un botón de tu control para ver qué hace. '+NB.sta+' vuelve.'});ctl={v,t:0};sale=0;const fila=(k,s)=>{const e=h('div',{class:'li'},h('b',{class:'t'},NB[k]||CONTROLES[k][0]),h('span',{},CONTROLES[k][1]));e.k=k;return e},iz=['L2','L1','dpad','down','L3','lst','sel'],de=['R2','R1','tri','cir','cro','squ','R3','rst','sta'];ctl.e=[...iz,...de].map(k=>fila(k));const g=h('div',{class:'cg'},h('div',{class:'ci'},...ctl.e.slice(0,iz.length)),h('div',{class:'cf'},...(io.esquema?[io.esquema()]:[h('img',{src:'ds2.jpg',alt:'Control DualShock 2'}),h('p',{},'Con Analog apagado, la cruceta te mueve y la cámara te sigue.')])),h('div',{class:'cd'},...ctl.e.slice(iz.length)));menu.querySelector('h2').after(g)}
   function muestraControles(dt){for(const e of ctl.e){const k=e.k,o=k==='dpad'?I.b.left||I.b.up||I.b.right:k==='lst'?Math.hypot(I.lx,I.ly)>.3:k==='rst'?Math.hypot(I.rx,I.ry)>.3:I.b[k];pon1(e,'cls',o?'li o':'li')}if(I.p.sta&&!sale)sale=.22;if(sale>0&&(sale-=dt)<=0){const v=ctl.v;sale=0;v()}}
   function inicio(){modo='inicio';atras=null;son.animo(0);abreMenu('ini',[logo(),h('p',{class:'le'},'Chispa abrió un control para cambiarle la goma a un botón. Algo mordió el cautín, hubo un fogonazo y despertó adentro, encogida y acompañada.')],[{t:'Empezar',f:empezar},...vibra(inicio),{t:'Controles',f:()=>controles(inicio)},{t:'Opciones',f:()=>opciones(inicio)},completa,{t:'Volver al tester',f:salir}],{ayuda:record?'Récord: '+record.toLocaleString('es-CL')+' puntos. ✕ elige.':undefined})}
   function empezar(){nueva();modo='juego';atras=null;menu.hidden=true;hud.style.visibility='';io.lock(true);son.ini();son.animo(1);V.golpe(.85,300,60);V.zumba(200)}
@@ -230,9 +230,9 @@ export function abrir(io){
   function pausa(t=''){if(modo!=='juego')return;modo='pausa';txtP=t;V.corta();io.lock(false);son.animo(0);menuPausa()}
   function sigue(){if(modo!=='pausa')return;if(!I.ok){nota('Conecta el control para seguir');return}modo='juego';atras=null;ctl=null;menu.hidden=true;io.lock(true);son.animo(G.R?.jefe&&fs.length?3:fs.length?2:1)}
   function resumen(){const gano=G.gano;modo='fin';atras=null;V.corta();io.lock(false);son.animo(0);const nr=G.puntos>record;if(nr){record=G.puntos;try{localStorage.setItem('bc.oc',record)}catch{}}
-    const g=h('div',{class:'res'});for(const k of ORDEN){const n=usos[k]||0,b=Math.max(0,io.bounce(k)-(bo0[k]||0));g.append(h('div',n?{class:'u'}:{},h('b',{},SIM[k]),n?n+(n>1?' veces':' vez')+(b?', '+b+(b>1?' rebotes':' rebote'):''):'sin usar'))}
+    const g=h('div',{class:'res'});for(const k of ORDEN){const n=usos[k]||0,b=Math.max(0,io.bounce(k)-(bo0[k]||0));g.append(h('div',n?{class:'u'}:{},h('b',{},(NB[k]||SIM[k])),n?n+(n>1?' veces':' vez')+(b?', '+b+(b>1?' rebotes':' rebote'):''):'sin usar'))}
     const f=ORDEN.filter(k=>!usos[k]),c=h('div',{class:'cif'}),p=G.tiros?Math.round(G.dados/G.tiros*100):0;[[nr?'Puntaje, nuevo récord':'Puntaje',G.puntos.toLocaleString('es-CL')],['Bichos eliminados',G.bajas],['Mejor racha',G.mejor],['Puntería',p+' %'],['Tiempo',(G.t/60|0)+':'+String(G.t%60|0).padStart(2,'0')],['Alcance de los sticks',Math.min(100,Math.round(alc[0]*100))+' % y '+Math.min(100,Math.round(alc[1]*100))+' %'],['Órdenes a los motores',V.conteo[0]+' al grande, '+V.conteo[1]+' al pequeño']].forEach(([a,b])=>c.append(h('div',{},h('b',{class:'t'},String(b)),h('div',{},a))));
-    abreMenu('fin',[h('h2',{class:'t'},gano?'Placa limpia':gano===false?'Te comieron':'Fin de la función'),c,h('p',{},f.length?'Botones que no usaste: '+f.map(k=>SIM[k]).join(', ')+'. Presiónalos en el tester para completar la revisión.':'Usaste todos los botones del control.'),g],[...(gano&&!G.sinfin?[{t:'Seguir en plaga sin fin',f:()=>{G.fin=0;G.gano=undefined;G.sinfin=true;G.pausaR=2.5;J.vida=100;J.kit=Math.max(2,J.kit);modo='juego';menu.hidden=true;hud.style.visibility='';io.lock(true);son.animo(1);aviso('Plaga sin fin','A ver cuánto duras.',2.5)}}]:[]),{t:'Jugar de nuevo',f:empezar},{t:'Volver al tester',f:salir}],{h2:true})}
+    abreMenu('fin',[h('h2',{class:'t'},gano?'Placa limpia':gano===false?'Te comieron':'Fin de la función'),c,h('p',{},f.length?'Botones que no usaste: '+f.map(k=>(NB[k]||SIM[k])).join(', ')+'. Presiónalos en el tester para completar la revisión.':'Usaste todos los botones del control.'),g],[...(gano&&!G.sinfin?[{t:'Seguir en plaga sin fin',f:()=>{G.fin=0;G.gano=undefined;G.sinfin=true;G.pausaR=2.5;J.vida=100;J.kit=Math.max(2,J.kit);modo='juego';menu.hidden=true;hud.style.visibility='';io.lock(true);son.animo(1);aviso('Plaga sin fin','A ver cuánto duras.',2.5)}}]:[]),{t:'Jugar de nuevo',f:empezar},{t:'Volver al tester',f:salir}],{h2:true})}
   function salir(){if(modo==='salio')return;modo='salio';V.corta();cancelAnimationFrame(raf);io.lock(false);son.fin();removeEventListener('resize',tam);removeEventListener('blur',alSalir);document.removeEventListener('visibilitychange',alOcultar);removeEventListener('keydown',tecla,true);if(document.fullscreenElement)document.exitFullscreen();S.traverse(o=>{o.geometry?.dispose();for(const m of[o.material].flat())if(m){for(const k of['map','normalMap','roughnessMap','emissiveMap'])m[k]?.dispose();m.dispose()}});S.environment?.dispose();ren.dispose();ren.forceContextLoss?.();raiz.remove();document.documentElement.style.overflow=antes;delete window.__juego;io.end()}
 
   /* calidad: se decide en el menú y durante el juego solo baja si hace falta */
