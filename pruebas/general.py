@@ -5,7 +5,7 @@ PAGINA = AQUI.parent
 TMP = tempfile.gettempdir()
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 from playwright.sync_api import sync_playwright
-U=PAGINA.joinpath('index.html').as_uri()
+U=PAGINA.joinpath('index.html').as_uri()+'#ds2'
 FAKE='''
 window.__gp=null; const real=navigator.getGamepads;
 navigator.getGamepads=()=>[window.__gp,null,null,null];

@@ -16,7 +16,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path=CHROME)
     def abrir(canal=True):
         global pg,ev,w
-        c=b.new_context(viewport={'width':1280,'height':900},user_agent=UA); pg=c.new_page(); pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(FAKE+HID); pg.goto((AQUI.parent/'index.html').as_uri()); ev=pg.evaluate; w=pg.wait_for_timeout
+        c=b.new_context(viewport={'width':1280,'height':900},user_agent=UA); pg=c.new_page(); pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(FAKE+HID); pg.goto((AQUI.parent/'index.html').as_uri()+'#ds2'); ev=pg.evaluate; w=pg.wait_for_timeout
         ev("window.nuevo=()=>{__gp=mk('Twin USB Joystick (Vendor: 0810 Product: 0001)',12,10)};nuevo();est([127,127,127,127],-1,0,16)"); w(300)
         if canal: pg.click('#hidc'); w(200)
     def est(e=D,hat=-1,bot=0,st=16,ms=60): ev("a=>{est(...a);__gp.timestamp++}",[list(e),hat,bot,st]); w(ms)

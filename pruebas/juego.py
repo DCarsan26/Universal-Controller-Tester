@@ -31,7 +31,7 @@ def ver(c,n,x=''):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=CHROME,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     pg=b.new_context(viewport={'width':960,'height':540},user_agent=UA).new_page(); pg.on('pageerror',lambda e:print('PAGEERR',e)); ev=pg.evaluate; w=pg.wait_for_timeout
-    pg.add_init_script(FAKE+AYUDA); pg.goto(f'http://127.0.0.1:{srv.server_port}/')
+    pg.add_init_script(FAKE+AYUDA); pg.goto(f'http://127.0.0.1:{srv.server_port}/#ds2')
     pg.click('#jug'); ver('Primero conecta' in pg.inner_text('#msg'),'sin control, pide conectarlo')
     ev("pads=[pad(TW,0),pad(TW,1)];ej(...RE)"); w(900); pg.click('#hidc'); w(300); pg.click('#jug'); pg.wait_for_selector('#jg .caja',timeout=20000); ev("__juego.parar()")
     ver(pg.eval_on_selector('#jg .logo','e=>e.complete&&e.naturalWidth>0'),'el logo carga')

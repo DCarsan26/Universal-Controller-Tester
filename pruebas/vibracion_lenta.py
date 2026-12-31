@@ -31,7 +31,7 @@ with sync_playwright() as p:
     def abrir(extra='',conecta=True):
         global pg,ev,w
         if pg: pg.close()
-        pg=b.new_context(viewport={'width':1280,'height':900},user_agent=UA).new_page(); pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(FAKE+LENTO+extra); pg.goto(U); ev=pg.evaluate; w=pg.wait_for_timeout; w(300)
+        pg=b.new_context(viewport={'width':1280,'height':900},user_agent=UA).new_page(); pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(FAKE+LENTO+extra); pg.goto(U+'#ds2'); ev=pg.evaluate; w=pg.wait_for_timeout; w(300)
         ev("pads=[pad(TW,0),pad(TW,1)]"); w(500)
         if conecta: pg.click('#hidb'); w(900); ev("limpio()")
     act="input(T1,1,[128,128,128,128,15,0]);input(T1,1,[128,128,128,128,31,0]);input(T1,1,[128,128,128,128,15,0])"

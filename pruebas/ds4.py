@@ -62,7 +62,7 @@ with sync_playwright() as p:
         global pg,ev,w,txt
         c=b.new_context(viewport={'width':1280,'height':900},user_agent=UA); pg=c.new_page(); pg.on('pageerror',lambda e:ver(False,'error en la página',str(e))); pg.add_init_script(FALSO)
         # Sin red: la foto no carga y debe quedar la silueta
-        pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith((U,'data:')) else r.abort()); pg.goto(U); ev=pg.evaluate; w=pg.wait_for_timeout; txt=pg.inner_text
+        pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith((U,'data:')) else r.abort()); pg.goto(U+'#ds4'); ev=pg.evaluate; w=pg.wait_for_timeout; txt=pg.inner_text
         ev("async o=>{await enchufa(o)}",o); ev("__bc.D4.CA=CAJ"); w(400)
     fila=lambda n:ev("n=>[...document.querySelectorAll('#idd div')].find(d=>d.firstChild.textContent===n)?.lastChild.textContent||''",n)
     on=lambda:sorted(ev("[...document.querySelectorAll('#pad .on')].map(e=>e.dataset.c)"))
@@ -73,7 +73,7 @@ with sync_playwright() as p:
     listo="__bc.D4.info()?.estado==='listo'"
 
     print('— Sin permiso de WebHID'); abrir(pid=0x9cc)
-    ver(ev('__bc.mod')=='ds4','cambia solo al esquema del DualShock 4'); ver(txt('#idt')=='DualShock 4','lo reconoce por su nombre',txt('#idt'))
+    ver(ev('__bc.mod')=='ds4','abre con el esquema del DualShock 4'); ver(txt('#idt')=='DualShock 4','lo reconoce por su nombre',txt('#idt'))
     ver('CUH-ZCT2' in fila('Revisión'),'la generación se sabe sin permiso',fila('Revisión')); ver(txt('#cot').startswith('0 de 18'),'cuenta 18 botones',txt('#cot'))
     ev("pads[0].buttons[17]={pressed:true,value:1};pads[0].buttons[16]={pressed:true,value:1}"); w(60); ver(on()==['ps','tou'],'PS y clic del panel desde la lectura del navegador',on()); ev("pads[0].buttons[17]=pads[0].buttons[16]={pressed:false,value:0}")
     pg.click('#vS'); w(200); ver(ev('efectos.length>0&&efectos[0][1]===1'),'los motores funcionan sin permiso',ev('efectos.slice(0,3)')); ver(pg.is_visible('#hidc') and 'DualShock 4' in txt('#hidc'),'ofrece conectar las funciones propias')
@@ -135,13 +135,13 @@ with sync_playwright() as p:
     print('— Juego con DualShock 4'); abrir(permiso=True); hasta(listo); pg.click('#jug'); ver(hasta("window.__juego&&document.querySelector('#jg .op button')",30000),'abre el juego'); w(400); ev("[...document.querySelectorAll('#jg .op button')].find(b=>b.textContent==='Controles').click()"); w(300); t=txt('#jg .caja')
     ver('Share' in t and 'Options vuelve' in t and 'Select' not in t and ev("!!document.querySelector('#jg .cf svg')&&!document.querySelector('#jg .cf img')"),'los controles se muestran con los nombres y el esquema del DualShock 4',t[-300:]); pg.screenshot(path=os.path.join(TMP,'ds4_juego.png'))
 
-    print('— Revisión del DualShock 2'); abrir(); ev("()=>{pads=[]}"); w(200); ev("()=>{const g={id:'Twin USB Joystick (Vendor: 0810 Product: 0001)',index:0,mapping:'',connected:true,timestamp:1,axes:[-.004,-.004,-.004,0,0,-.004,0,0,0,3.286],buttons:Array.from({length:12},()=>({pressed:false,value:0})),vibrationActuator:null};pads=[g]}"); w(500)
-    ver(ev('__bc.mod')=='ds2' and txt('#cot').startswith('0 de 16'),'vuelve al esquema del DualShock 2'); ver(fila('Revisión')=='El adaptador no la informa','dice que el adaptador no la informa',fila('Revisión'))
+    print('— Revisión del DualShock 2'); abrir(); ev("()=>{pads=[]}"); w(200); ev("__bc.ir('ds2')"); w(200); ev("()=>{const g={id:'Twin USB Joystick (Vendor: 0810 Product: 0001)',index:0,mapping:'',connected:true,timestamp:1,axes:[-.004,-.004,-.004,0,0,-.004,0,0,0,3.286],buttons:Array.from({length:12},()=>({pressed:false,value:0})),vibrationActuator:null};pads=[g]}"); w(500)
+    ver(ev('__bc.mod')=='ds2' and txt('#cot').startswith('0 de 16'),'pasa al esquema del DualShock 2'); ver(fila('Revisión')=='El adaptador no la informa','dice que el adaptador no la informa',fila('Revisión'))
     pg.click('#ser summary'); pg.select_option('#serie','H'); w(250); ver('Serie H' in fila('Revisión') and 'soldada' in txt('#serx') and 'Serie H' in pg.input_value('#rep'),'la serie leída en la etiqueta queda en el informe',fila('Revisión')); pg.screenshot(path=os.path.join(TMP,'ds2_serie.png'))
-    pg.click('#mod [data-m=ds4]'); w(100); ver(ev('__bc.mod')=='ds2' and 'sigue al control' in txt('#msg'),'el esquema sigue al control conectado'); ev("pads=[]"); w(2000); pg.click('#mod [data-m=ds4]'); ver(ev('__bc.mod')=='ds4','sin control se elige a mano')
+    ev("()=>{pads=[]}"); w(300); ev("__bc.ir('otro')"); w(200)
     ev("()=>{const m=mando(0x9cc);m.id='Xbox 360 Controller (XInput STANDARD GAMEPAD)';pads=[m]}"); w(400); ver('DS4Windows' in txt('#idn'),'si llega disfrazado de Xbox, explica cómo verlo',txt('#idn'))
 
-    print('— Simulación completa'); c=b.new_context(viewport={'width':1280,'height':900},user_agent=UA); pg=c.new_page(); pg.on('pageerror',lambda e:ver(False,'error en la página',str(e))); pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith((U,'data:')) else r.abort()); pg.goto(U); ev=pg.evaluate; w=pg.wait_for_timeout; txt=pg.inner_text; pg.click('#mod [data-m=ds4]')
+    print('— Simulación completa'); c=b.new_context(viewport={'width':1280,'height':900},user_agent=UA); pg=c.new_page(); pg.on('pageerror',lambda e:ver(False,'error en la página',str(e))); pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith((U,'data:')) else r.abort()); pg.goto(U+'#ds4'); ev=pg.evaluate; w=pg.wait_for_timeout; txt=pg.inner_text
     for q,n in (('#d1','sano'),('#d2','con fallas')):
         pg.click(q); w(500); pg.click('#reset'); pg.click('#go'); hasta("!document.getElementById('acts').hidden",40000); pg.click('#gui')
         for _ in range(900):

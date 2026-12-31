@@ -29,12 +29,12 @@ section,section.w{padding-block:44px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="en-inicio">
 
 <style>
 #mat{padding:0 0 34px}
 #top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:16px}
-#top div{display:flex;flex-wrap:wrap;gap:10px}#mod button{border-radius:0;margin-left:-1.5px}#mod button:first-child{border-radius:8px 0 0 8px;margin:0}#mod button:last-child{border-radius:0 8px 8px 0}#mod{gap:0!important}#mod button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);opacity:1}
+#top div{display:flex;flex-wrap:wrap;gap:10px}#marca{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}#det{background:var(--y);border-color:var(--y);color:#15191f}
 #stage{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,230px);gap:20px 30px;align-items:start}
 #id{grid-area:1/1}#pad{width:100%;height:auto;display:block}#mid{grid-area:1/2/3/3}#mot{grid-area:1/3}#sl{grid-area:2/1}#sr{grid-area:2/3}
 #id dl{margin:10px 0 0;display:grid;gap:7px;font-size:14px;line-height:1.35}
@@ -73,11 +73,12 @@ section,section.w{padding-block:44px}
 @media(max-width:560px){#bar{grid-template-columns:1fr}#bar div.b{justify-content:flex-start}.sc{grid-template-columns:1fr;justify-items:center;text-align:center}h1{font-size:30px}}
 </style>
 <div id="mat">
-<header id="top" class="w"><h1>Universal Controller Tester</h1>
-<div><div id="mod" role="group" aria-label="Esquema en pantalla"><button data-m="ds2">DualShock 2</button><button data-m="ds4">DualShock 4</button></div><select id="pick" aria-label="Control conectado"><option value="">Sin control conectado</option></select><button id="reset">Reiniciar medición</button></div></header>
-<main class="w">
+<header id="top" class="w"><div id="marca"><button id="volver" class="ban">‹ Controles</button><h1>Universal Controller Tester</h1></div>
+<div class="ban"><button id="det" hidden></button><select id="pick" aria-label="Control conectado"><option value="">Sin control conectado</option></select><button id="reset">Reiniciar medición</button></div></header>
+<main id="ini" class="w"></main>
+<main class="w ban">
 <div id="stage">
-<div id="id"><div id="idt" class="t">DualShock 2</div><p id="idn">Esperando el control.</p>
+<div id="id"><div id="idt" class="t"></div><p id="idn">Esperando el control.</p>
 <dl id="idd"></dl>
 <details id="ser" hidden><summary>Identificar la revisión</summary><p>El adaptador no transmite el modelo ni la revisión: un DualShock original, un DualShock 2 y un clon se ven igual. La serie se lee en la etiqueta trasera y queda en el informe.</p><label for="serie">Letra de la etiqueta</label><select id="serie"><option value="">Sin revisar</option><option value="A">Letra A</option><option value="H">Letra H</option><option value="M">Letra M</option></select><p id="serx"></p></details></div>
 
@@ -120,7 +121,7 @@ section,section.w{padding-block:44px}
 <details id="hopt"><summary>Opciones del adaptador</summary><div id="adv" style="margin-top:4px"><p>Cada fabricante de adaptadores usa su propio formato para ordenar la vibración. En «Automático» se usa el que corresponde al tuyo. Cámbialo solo si los motores no responden.</p>
 <label for="pro">Formato de vibración</label><select id="pro"></select><label for="por" id="porl">Puerto que vibra</label><select id="por"></select></div></details></div>
 
-<div id="bar"><p id="msg" aria-live="polite">Conecta el control y presiona cualquier botón.<small>Un DualShock 2 va con su adaptador USB; un DualShock 4, por cable o Bluetooth. El navegador no lo muestra hasta que recibe la primera pulsación con esta página a la vista.</small></p>
+<div id="bar"><p id="msg" aria-live="polite">Conecta el control y presiona cualquier botón.</p>
 <div class="b" id="acts"><button id="hidb" class="p" hidden>Conectar vibración</button><button id="go" class="p">Diagnóstico automático</button><button id="gui">Prueba guiada</button><button id="jug">Jugar Out of Control!</button></div>
 <div class="b" id="live" hidden><button id="b1"></button><button id="b2"></button><button id="bx">Cancelar</button></div>
 <div id="prog" hidden><i></i></div></div>
@@ -144,7 +145,7 @@ section,section.w{padding-block:44px}
 #mico{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}#mico input{width:22px;height:22px;flex:none;margin:1px 0 0}
 @media(max-width:760px){.fi{grid-template-columns:1fr}}
 </style>
-<section class="w" id="dx"><h2>Diagnóstico</h2><p id="ver">Todavía no hay mediciones. El diagnóstico automático tarda unos 7 segundos con el control quieto sobre la mesa; los motores suman unos segundos más.</p>
+<section class="w ban" id="dx"><h2>Diagnóstico</h2><p id="ver">Todavía no hay mediciones. El diagnóstico automático tarda unos 7 segundos con el control quieto sobre la mesa; los motores suman unos segundos más.</p>
 <label id="mico" hidden><input type="checkbox" id="mic"><span>Comprobar los motores con el micrófono del computador, sin que tenga que confirmarlo yo. El audio se analiza aquí y no se guarda.</span></label>
 <div id="fl"></div></section>
 
@@ -156,7 +157,7 @@ section,section.w{padding-block:44px}
 #ch span{color:var(--mute);font-size:14px;text-align:right}
 @media(max-width:1000px){#ch{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#ch{grid-template-columns:1fr}}
 </style>
-<section id="cov"><div class="w"><h2 id="cot">0 de 16 botones probados</h2><p>Cada pulsación queda contada, venga de la prueba guiada o de presionar libremente. Un rebote es una reapertura de menos de 40 ms.</p><div id="ch"></div></div></section>
+<section id="cov" class="ban"><div class="w"><h2 id="cot">0 de 16 botones probados</h2><p>Cada pulsación queda contada, venga de la prueba guiada o de presionar libremente. Un rebote es una reapertura de menos de 40 ms.</p><div id="ch"></div></div></section>
 
 <style>
 #sg{padding-top:0!important}#lo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
@@ -167,13 +168,13 @@ section,section.w{padding-block:44px}
 @media(max-width:760px){#lo,#inf{grid-template-columns:1fr}}
 footer a{color:inherit}footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color:var(--mute)}
 </style>
-<section class="w"><h2>Informe de la unidad</h2><p>Se actualiza solo. Sirve para dejar registro de cada control y para sumar adaptadores nuevos al catálogo.</p>
+<section class="w ban"><h2>Informe de la unidad</h2><p>Se actualiza solo. Sirve para dejar registro de cada control y para sumar adaptadores nuevos al catálogo.</p>
 <div id="inf"><div><label>Etiqueta de esta unidad<input id="lab" placeholder="Ej.: DS2 negro n.º 3"></label><label>Notas<textarea id="not" rows="4"></textarea></label><button id="cp" class="p">Copiar informe</button> <span id="cpm" role="status"></span><button id="cpa" hidden style="margin-top:10px">Copiar informe del control anterior</button></div>
 <textarea id="rep" readonly aria-label="Texto del informe"></textarea></div></section>
-<section class="w" id="sg"><div id="lo"><div><h2>Registro</h2><ol id="log"></ol></div><div><h2>Señal cruda</h2><button id="asg">Reasignar botones</button><div id="raw">Sin señal.</div></div></div></section>
-<footer><div class="w"><p>Versión 2.2 del 31-12-2026, para DualShock 2 y DualShock 4. Gráficos del juego: three.js, licencia MIT. Foto del DualShock 2: Alphathon, <a href="https://commons.wikimedia.org/wiki/File:DualShock2.png">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, recortada. Foto del DualShock 4: Sebastiaan Broekhoven (ITEagle Europe), <a href="https://commons.wikimedia.org/wiki/File:Sony_DualShock_4_wireless_controller_for_PlayStation_4_(black)_-_top_view.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, recortada. Los gatillos, la barra de luz y las zonas activas son agregados. Asignaciones de botones tomadas de SDL_GameControllerDB; protocolos de vibración, de los controladores HID del kernel de Linux. Tabla de placas del DualShock 4: dualshock-tools; verificación de la firma: WebHID-DS4; sonido por Bluetooth: DS4AudioStreamer. Series del DualShock 2: iFixit y playstationjoysticks. Los umbrales del diagnóstico son criterios propios de esta herramienta, no especificaciones del fabricante.</p></div></footer>
+<section class="w ban" id="sg"><div id="lo"><div><h2>Registro</h2><ol id="log"></ol></div><div><h2>Señal cruda</h2><button id="asg">Reasignar botones</button><div id="raw">Sin señal.</div></div></div></section>
+<footer><div class="w"><p>Versión 2.3 del 31-12-2026, para DualShock 2 y DualShock 4. Gráficos del juego: three.js, licencia MIT. Foto del DualShock 2: Alphathon, <a href="https://commons.wikimedia.org/wiki/File:DualShock2.png">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, recortada. Foto del DualShock 4: Sebastiaan Broekhoven (ITEagle Europe), <a href="https://commons.wikimedia.org/wiki/File:Sony_DualShock_4_wireless_controller_for_PlayStation_4_(black)_-_top_view.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, recortada. Los gatillos, la barra de luz y las zonas activas son agregados. Fotos de la pantalla de inicio: Evan-Amos, <a href="https://commons.wikimedia.org/wiki/User:Evan-Amos">Wikimedia Commons</a>, dominio público; DualSense, de <a href="https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png">Alex Cochrane</a>, CC BY-SA 4.0; Xbox Series, de <a href="https://commons.wikimedia.org/wiki/File:Xbox_Series_Controller_Gold_Shadow_Special_Edition.jpg">Serhio Magpie</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Asignaciones de botones tomadas de SDL_GameControllerDB; protocolos de vibración, de los controladores HID del kernel de Linux. Tabla de placas del DualShock 4: dualshock-tools; verificación de la firma: WebHID-DS4; sonido por Bluetooth: DS4AudioStreamer. Series del DualShock 2: iFixit y playstationjoysticks. Los umbrales del diagnóstico son criterios propios de esta herramienta, no especificaciones del fabricante.</p></div></footer>
 
-<script src="ds4.js?v=2.2"></script>
+<script src="ds4.js?v=2.2"></script><script src="inicio.js?v=2.3"></script>
 <script>
 {
 /* ───────── 1. Catálogos: aquí se suma cada control o adaptador nuevo ───────── */
@@ -236,7 +237,7 @@ const MICOK=!!navigator.mediaDevices?.getUserMedia&&policy('microphone');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)), q8=v=>Math.max(0,Math.min(255,Math.round((v+1)*127.5)));
 const nm=c=>(NOM[c]||CT[c])[0], list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 const pct=(a,p)=>a[Math.min(a.length-1,Math.max(0,Math.round((a.length-1)*p)))];
-const T0=performance.now(), LG=[], VER='2.2 (31-12-2026)', INI='Conecta el control y presiona cualquier botón.';
+const T0=performance.now(), LG=[], VER='2.3 (31-12-2026)', INI='Conecta el control y presiona cualquier botón.';
 let logDirty=true;
 function log(s){LG.unshift(((performance.now()-T0)/1000).toFixed(2).padStart(7)+' s  '+s);LG.length=Math.min(LG.length,80);logDirty=true}
 
@@ -338,12 +339,13 @@ function limpia(t,s,quedan=[]){const m=M.mode;guardaPrevio();fresh();serie('');M
 // Con el adaptador puesto, el navegador no avisa. Señales de que se sacó el control: un estado del adaptador que no es ni Analog encendido ni apagado, un flujo de lecturas que se corta de golpe, o todos los botones a la vez.
 function sinControl(gp,x,btn,t,h){const k=x.join()+gp.buttons.map(b=>+b.pressed).join('');if(gp.timestamp!==flu.ts){flu.n=k===flu.k&&t-flu.t<90?flu.n+1:0;flu.ts=gp.timestamp;flu.t=t;flu.k=k}
   const quieto=x.every(v=>v===127||v===128)&&!btn;if(gp.buttons.filter(b=>b.pressed).length>=10)return true;if(h?.v!=null&&An.knows()&&!An.V[h.v]&&quieto&&t-An.vt>700)return true;return flu.n>150&&t-flu.t>900}
-function choose(gp,quiet){if(gp&&!sim.on)setMod(D4.esId(ident(gp.id).k)?'ds4':'ds2');sel=gp?gp.index:null;if(!sim.on)cur=gp||null;const back=gp&&copia&&gp.id===copia.id&&performance.now()-copia.t<1500;vacio=false;flu={t:0,n:0,k:''};if(!back)serie('');if(back){({M,F,notes,sweep,lost}=copia);dirty=true}else fresh();copia=null;if(back){log('Reconectado: '+ID.name);say('Volvió la conexión y la medición continúa.','Si conectaste otro control, presiona Reiniciar medición.')}else if(gp){const r=mapFor(gp);map=r.map;how=r.how;ID=sim.on?{k:'',name:'Simulación'}:ident(gp.id);log('Conectado: '+ID.name+(ID.k?' ['+ID.k+']':''))}else if(!quiet)log('Sin control');if(gp)Hid.sync();stat()}
+function choose(gp,quiet){sel=gp?gp.index:null;if(!sim.on)cur=gp||null;const fija=copia?.fija,back=gp&&copia&&gp.id===copia.id&&(fija||performance.now()-copia.t<1500);vacio=false;flu={t:0,n:0,k:''};if(!back)serie('');if(back){({M,F,notes,sweep,lost}=copia);dirty=true}else fresh();copia=null;if(back){ID=ident(gp.id);{const q=mapFor(gp);map=q.map;how=q.how}log((fija?'De vuelta: ':'Reconectado: ')+ID.name);say(fija?'Tu medición sigue como la dejaste.':'Volvió la conexión y la medición continúa.','Si conectaste otro control, presiona Reiniciar medición.')}else if(gp){const r=mapFor(gp);map=r.map;how=r.how;ID=sim.on?{k:'',name:'Simulación'}:ident(gp.id);log('Conectado: '+ID.name+(ID.k?' ['+ID.k+']':''))}else if(!quiet)log('Sin control');if(gp)Hid.sync();stat()}
 function poll(){try{tick()}catch(e){const m=e.message||String(e);if(m!==poll.e){poll.e=m;log('Error interno: '+m);say('La página tuvo un error al leer el control.',m)}}}
 function tick(){
+  if(!vis)return;
   const t=performance.now();let gp;
   if(sim.on)gp=sim.pad();
-  else{const ps=getPads();gp=ps.find(p=>p.index===sel&&(!cur||p.id===cur.id))||null;
+  else{const ps=getPads().filter(p=>{const mio=clase(p)===vis;if(!mio){const n=act(p),h=prevAll[p.index]??0;prevAll[p.index]=n;if(n>h&&!busy&&!jugando)avisa(p)}return mio});gp=ps.find(p=>p.index===sel&&(!cur||p.id===cur.id))||null;
     for(const p of ps){const n=act(p),h=prevAll[p.index]??n;prevAll[p.index]=n;if(n>h&&p!==gp&&!busy&&!(gp&&act(gp))){choose(p);gp=p}}
     if(!gp&&sel===null&&ps[0]){choose(ps[0]);gp=ps[0]}
     if(!gp&&cur){copia={id:cur.id,t,M,F,notes,sweep,lost:lost+1};guardaPrevio();fresh();log('Se desconectó el adaptador');Out.reset();sel=null;cur=null;if(!busy)say('Control desconectado. El esquema quedó limpio.','Conecta el siguiente y presiona cualquier botón.');stat()}
@@ -382,7 +384,7 @@ function tick(){
 const lim=(p,ms)=>{let t;return Promise.race([p,new Promise((_,r)=>t=setTimeout(()=>r(Object.assign(new Error('el adaptador no contestó en '+(ms/1000).toLocaleString('es-CL')+' s'),{tarde:true})),ms))]).finally(()=>clearTimeout(t))};
 const hx=x=>x.toString(16).padStart(4,'0'),hk=d=>d?hx(d.vendorId)+':'+hx(d.productId):'';
 // Un mismo adaptador puede llegar como varios HIDDevice (en Windows, uno por puerto). Por eso el canal los junta: outs tiene una salida por puerto, con el dispositivo al que pertenece.
-const Hid={dev:null,devs:[],outs:[],n:0,last:'',act:null,raw:new Map(),q:Promise.resolve(),no:false,listo:false,pid:null,fuerza:null,
+const Hid={per:[],dev:null,devs:[],outs:[],n:0,last:'',act:null,raw:new Map(),q:Promise.resolve(),no:false,listo:false,pid:null,fuerza:null,
   layout(d){if(D4.es(d))return D4.salidas(d);const o={},z=it=>it.reduce((a,i)=>a+i.z*i.n,0),go=c=>{for(const r of c.outputReports||[]){const it=(r.items||[]).map(i=>({z:i.reportSize,n:i.reportCount,k:i.isConstant}));if(it.length&&!(o[r.reportId]&&z(o[r.reportId])>=z(it)))o[r.reportId]=it}(c.children||[]).forEach(go)};d.collections.forEach(go);return Object.entries(o).map(([id,it])=>({dev:d,id:+id,it}))},
   // Por cada informe de entrada: b, bits de botones y cruceta (para saber qué puerto se usa sin confundirse con el ruido de los sticks); v, bits de uso reservado del fabricante.
   masks(d){const o={},pg=i=>(i.usages?.[0]??i.usageMinimum??0)>>>16,go=c=>{for(const r of c.inputReports||[]){if(o[r.reportId])continue;const m={b:[],v:[]};let p=0;for(const i of r.items||[]){const k=i.isConstant?null:pg(i)>=0xff00?'v':i.reportSize<8?'b':null;for(let b=0;b<i.reportSize*i.reportCount;b++,p++)if(k)m[k][p>>3]|=1<<(p&7)}o[r.reportId]=m}(c.children||[]).forEach(go)};d.collections.forEach(go);return o},
@@ -398,14 +400,14 @@ const Hid={dev:null,devs:[],outs:[],n:0,last:'',act:null,raw:new Map(),q:Promise
   async open(l){const k=hk(l[0]),ok=[];let er;await this.close();
     for(const d of l)if(hk(d)===k)try{if(!d.opened)await lim(d.open(),4000);ok.push(d)}catch(e){er=e;log('HID: no se pudo abrir una parte del adaptador: '+e.message)}
     if(!ok.length)throw er;
-    this.devs=ok;this.outs=ok.flatMap(d=>this.layout(d)).sort((a,b)=>a.id-b.id);this.dev=this.outs[0]?.dev||ok[0];this.n=0;this.last='';this.act=null;Sal.limpia();ok.forEach(d=>this.listen(d));if(D4.es(this.dev)){if(!cur&&!sim.on&&mod!=='ds4'){setMod('ds4');fresh()}D4.abre(ok)}
+    this.devs=ok;this.outs=ok.flatMap(d=>this.layout(d)).sort((a,b)=>a.id-b.id);this.dev=this.outs[0]?.dev||ok[0];this.n=0;this.last='';this.act=null;Sal.limpia();ok.forEach(d=>this.listen(d));if(D4.es(this.dev))D4.abre(ok);
     log('Canal HID abierto: '+(this.dev.productName||k)+', '+ok.length+' dispositivo(s), '+this.outs.length+' salida(s)');
     $('por').innerHTML='<option value="">Automático</option>'+this.outs.map((o,i)=>`<option value="${i}">Puerto ${i+1} (informe ${o.id})</option>`).join('')+(this.outs.length>1?'<option value="x">Los dos</option>':'');stat()},
   async close(){if(!this.dev)return;const l=this.devs,p=PR[this.proto()],k=this.key(),on=this.outs.filter(o=>o.st===null||o.st?.some(Boolean));Sal.limpia();for(const o of this.outs){o.st=undefined;o.pk=null;o.rep=false}Out.reset();
     if(p)for(const o of on)for(const v of p.f(0,0,k,o.dev))try{await lim(o.dev.sendReport(o.id,pack(o.it,v)),300)}catch{}
     this.dev=this.act=this.fuerza=null;this.devs=[];this.outs=[];this.raw.clear();D4.cierra();for(const d of l){d.oninputreport=null;try{await lim(Promise.resolve(d.close?.()),800)}catch{}}},
   // Usa los permisos ya dados: abre el adaptador del control en uso y suelta el anterior si es otro.
-  sync(){if(!HIDOK)return;this.listo=!!this.dev;this.q=this.q.then(async()=>{if(sim.on)return;const l=await lim(navigator.hid.getDevices(),4000),k=cur&&ID.k||hk(l.find(d=>AD[hk(d)])||l[0]),g=l.filter(d=>hk(d)===k);
+  sync(){if(!HIDOK)return;this.listo=!!this.dev;this.q=this.q.then(async()=>{const l=await lim(navigator.hid.getDevices(),4000);this.per=[...new Map(l.map(d=>[hk(d),{k:hk(d),n:d.productName}])).values()];if(sim.on||!vis)return;const k=cur&&ID.k||hk(l.find(d=>clase(null,hk(d))===vis)),g=l.filter(d=>hk(d)===k);
       if(g.length?g.length===this.devs.length&&g.every(d=>this.devs.includes(d)):!k||this.key()===k)return;
       if(g.length)await this.open(g);else{await this.close();stat()}}).catch(e=>log('HID: '+e.message)).finally(()=>{this.listo=true;stat()})},
   // ¿Hay un control sin vibración y el navegador puede dar el permiso?
@@ -420,7 +422,7 @@ const Hid={dev:null,devs:[],outs:[],n:0,last:'',act:null,raw:new Map(),q:Promise
   // Aprovecha un clic que ya venía (Jugar, Diagnóstico, Prueba guiada). Si la persona cierra la lista, no insiste.
   antes(){return this.falta()&&!this.no?this.ask(true):Promise.resolve()},
   async lista(){if(Out.ch())return true;if(this.falta())await this.ask(true);return!!Out.ch()},
-  gone(d){if(!this.devs.includes(d))return;this.devs=this.devs.filter(x=>x!==d);this.outs=this.outs.filter(o=>o.dev!==d);this.raw.delete(d);D4.cierra(d);this.dev=this.outs[0]?.dev||this.devs[0]||null;this.act=null;Out.reset();stat()}};
+  gone(d){this.per=this.per.filter(x=>x.k!==hk(d));if(!this.devs.includes(d))return;this.devs=this.devs.filter(x=>x!==d);this.outs=this.outs.filter(o=>o.dev!==d);this.raw.delete(d);D4.cierra(d);this.dev=this.outs[0]?.dev||this.devs[0]||null;this.act=null;Out.reset();stat()}};
 /* Órdenes al adaptador: una a la vez y siempre la más nueva. Si tarda, se saltan las intermedias en vez de hacer fila, pero todo golpe alcanza a salir (pk guarda el máximo pendiente).
    Con el motor encendido, la orden se repite; la de detener se confirma una vez. Si una no tiene respuesta o es rechazada, el canal se cierra, se vuelve a abrir y se reintenta.
    En cada salida, st es lo último que aceptó: undefined, nada todavía; null, no se sabe. */
@@ -563,7 +565,25 @@ ds4:{n:'DualShock 4',vb:D4.VB,svg:D4.SVG,cs:[...Object.keys(CT),'ps','tou'],nom:
 let cell={};
 function setMod(k){if(k===mod&&el.up?.isConnected&&cell.up)return;mod=k;const q=MOD[k];CS=q.cs;NOM=q.nom;pad.innerHTML=q.svg;pad.setAttribute('viewBox',q.vb);pad.setAttribute('aria-label','Foto del '+q.n+' con los botones activos resaltados');for(const c in el)delete el[c];pad.querySelectorAll('[data-c]').forEach(e=>el[e.dataset.c]=e);
   $('ch').innerHTML=CS.map(c=>`<div data-k="${c}"><i>${(NOM[c]||CT[c])[1]}</i>${nm(c)}<span></span></div>`).join('');cell=Object.fromEntries([...$('ch').children].map(e=>[e.dataset.k,e]));
-  $('d4').hidden=k!=='ds4';$('mil').textContent=k==='ds4'?'Fuerza de los motores':'Fuerza del motor grande';$('hidc').textContent=$('hidb').textContent=k==='ds4'?'Conectar funciones del DualShock 4':'Conectar vibración';for(const b of $('mod').children)b.setAttribute('aria-pressed',b.dataset.m===k);dirty=true}
+  $('d4').hidden=k!=='ds4';$('mil').textContent=k==='ds4'?'Fuerza de los motores':'Fuerza del motor grande';$('hidc').textContent=$('hidb').textContent=k==='ds4'?'Conectar funciones del DualShock 4':'Conectar vibración';dirty=true}
+/* Pantallas. vis dice cuál está abierta: null, el inicio; ds2, ds4 u otro, la de ese tipo de control. Cada una lee solo los controles que le corresponden.
+   «otro» reúne lo que todavía no tiene pantalla propia: usa el esquema del DualShock 2 y lo advierte. La dirección lleva #ds2 o #ds4, así que sirven el botón Atrás y los enlaces directos. */
+let vis=null,det=null;const clase=(p,k=ident(p.id).k)=>D4.esId(k)?'ds4':AD[k]?'ds2':'otro';
+const VIS={ds2:'Va conectado por un adaptador USB. El navegador no lo muestra hasta que recibe la primera pulsación.',ds4:'Por cable USB o Bluetooth. El navegador no lo muestra hasta que recibe la primera pulsación.',otro:'El navegador no lo muestra hasta que recibe la primera pulsación.'};
+const nombra=p=>{const c=clase(p),q=ident(p.id);return c==='otro'?OT[q.k]||q.name:MOD[c].n};
+// Aviso discreto cuando se usa un control de otro tipo que el de la pantalla abierta.
+function avisa(p){det=p?{id:p.id,c:clase(p),i:p.index}:null;$('det').hidden=!p;if(p)$('det').textContent='Ir a '+nombra(p)}
+async function ir(v,i=null,atras=false){if(!(v in VIS))v=null;if(v===vis&&i===null)return;if(jugando){if(atras)history.pushState(null,'','#'+vis);return}
+  if(busy){busy='stop';while(busy)await sleep(20)}await Out.stop();
+  if(sim.on){Out.reset();sim.on=false;cur=null;sel=null;ID={k:'',name:''};how='';fresh()}
+  // Al volver al inicio la medición queda guardada, por si se entra de nuevo con el mismo control.
+  if(vis&&cur){if(v){guardaPrevio();copia=null}else{report(all());copia={v:vis,id:cur.id,i:sel,fija:true,t:performance.now(),M,F,notes,sweep,lost,inf:CS.some(c=>M.c[c].n)||F.rest.length?$('rep').value:''}}}
+  const sigue=v&&copia?.fija&&copia.v===v;cur=null;sel=null;ST=null;vis=v;avisa(null);prevAll={};getPads().forEach(p=>prevAll[p.index]=act(p));
+  document.body.classList.toggle('en-inicio',!v);document.title=(v?(v==='otro'?'Otro control':MOD[v].n)+' · ':'')+'Universal Controller Tester';if(!atras)history.pushState(null,'',v?'#'+v:location.pathname+location.search);scrollTo(0,0);
+  if(!v){Hid.sync();return IN.pinta()}
+  setMod(v==='ds4'?'ds4':'ds2');if(!sigue){copia=null;fresh();serie('')}say(INI,VIS[v]);const p=getPads().find(p=>clase(p)===v&&p.index===(i??copia?.i));if(p)choose(p);else Hid.sync();stat()}
+// En el inicio, si se desenchufa el control de una medición guardada, se conserva su informe y la medición se cierra.
+function inicio(){if(vis)return;if(copia?.fija&&!getPads().some(p=>p.id===copia.id)){if(copia.inf){previo=copia.inf;$('cpa').hidden=false}copia=null;fresh()}IN.pinta()}
 // Serie del DualShock 2. El adaptador no la transmite: se lee en la etiqueta trasera y queda en el informe.
 const SER={'':'Está en la etiqueta trasera, a la derecha de «Sony Computer Entertainment Inc.». Un DualShock 2 dice DUALSHOCK 2 en el borde superior, junto al cable; el DualShock original no.',
 A:'Fabricada por Alps. La cinta de botones se desmonta: apoya con espuma o entra en un conector, según la versión. Códigos vistos: SA1Q42A, SA1Q43A, SA1Q113A.',
@@ -590,7 +610,7 @@ const SV={falla:0,aviso:1,info:2,ok:3},all=()=>[...F.rest,...F.mot,...(mod==='ds
 $('pro').innerHTML='<option value="">Automático</option>'+Object.entries(PR).filter(([k])=>k!=='ds4').map(([k,p])=>`<option value="${k}">${p.n}</option>`).join('');
 for(const s of['sl','sr'])$(s).firstChild.innerHTML='<rect x="-100" y="-100" width="200" height="200" rx="14" fill="#f3f4f5" stroke="#c3c8cd"/><circle r="100" fill="none" stroke="#9aa1a8" stroke-dasharray="5 6"/><path d="M-100 0H100M0-100V100" stroke="#d3d7db"/><polygon points="" fill="#ffd21f80" stroke="#a37f00" stroke-width="1.5"/><circle class="z" r="10" fill="none" stroke="#15181c" stroke-width="1.5"/><circle class="k" r="8" fill="#15181c"/>';
 let jugando=false;
-function draw(){requestAnimationFrame(draw);if(jugando)return;
+function draw(){requestAnimationFrame(draw);if(jugando||!vis)return;
   const a=ST?ST.a:[0,0,0,0];
   for(const c of CS){const v=ST?ST.b[c]:0,e=el[c];e.classList.toggle('on',v>.3);e.querySelector('.f').style.fillOpacity=v>.3&&v<.97?.15+v*.45:''}
   $('capl').setAttribute('transform',`translate(${a[0]*24} ${a[1]*24})`);$('capr').setAttribute('transform',`translate(${a[2]*24} ${a[3]*24})`);
@@ -602,7 +622,8 @@ function draw(){requestAnimationFrame(draw);if(jugando)return;
 // La presión analógica es lo único que delata a un DualShock 2 a través de un adaptador: el DualShock original no la tiene.
 const conPS2=()=>sim.on||!!AD[ID.k],modelo2=()=>(sim.on?'Simulada':M.press?'DualShock 2 o compatible, porque mide presión':ser?'':'El adaptador no la informa')+(ser?(sim.on||M.press?'. ':'')+'Serie '+ser+', según la etiqueta':'');
 function stat(){ // identidad y canal de vibración
-  const k=ID.k,ad=AD[k],on=!!cur||sim.on,ch=on?Out.ch():null;let T=MOD[mod].n,N='Esperando el control.',rows=[];
+  if(!vis)return;
+  const k=ID.k,ad=AD[k],on=!!cur||sim.on,ch=on?Out.ch():null;let T=vis==='otro'?'Otro control':MOD[mod].n,N='Esperando el control.',rows=[];
   if(on){
     if(sim.on){T='Simulación';N=sim.bad?'Control ficticio con fallas puestas a propósito.':'Control ficticio en buen estado.'}
     else if(mod==='ds4'){N='Conectado directo, sin adaptador. Para probar otro, desenchufa este o mantén Share + Options dos segundos: el esquema queda limpio.'}
@@ -613,9 +634,9 @@ function stat(){ // identidad y canal de vibración
     else{T='Control no catalogado';N='Funciona con una asignación supuesta. Si los botones salen cambiados, usa Reasignar botones y pega el informe en el chat con Claude para sumarlo al catálogo.'}
     rows=[['Dispositivo USB',sim.on?'Ninguno':(ad?ad.n:ID.name)+(k?' ['+k+']':'')],['Asignación de botones',how],['Botón Analog',modeT()],['Presión de los botones',prs()],['Lecturas nuevas por segundo',M.hz?'hasta '+M.hz:'–']];
     if(mod==='ds4')rows=[...D4.filas(),...rows.filter(r=>!/Analog|Presión/.test(r[0]))];else if(conPS2())rows.splice(1,0,['Revisión',modelo2()])}
-  $('ser').hidden=!on||mod!=='ds2'||!conPS2();for(const b of $('mod').children)b.disabled=!!busy;
+  $('ser').hidden=!on||mod!=='ds2'||!conPS2();
   const ps=sim.on?[]:getPads(),blocked=!!gpErr||!policy('gamepad');
-  if(!on){N=blocked?'Esta ventana no permite leer controles.':ps.length?'Control visible, esperando señal.':'Esperando el control.';
+  if(!on){const mio=ps.some(p=>clase(p)===vis);N=blocked?'Esta ventana no permite leer controles.':mio?'Control visible, esperando señal.':ps.length&&vis!=='otro'?'Hay otro tipo de control conectado. Esta pantalla espera un '+T+'.':'Esperando el control.';
     rows=[['Lectura de controles en esta ventana',blocked?'Bloqueada':'Permitida'],['Controles que entrega el navegador',String(ps.length)],['Página activa',document.hasFocus()?'Sí':'No: haz clic sobre ella']];
     if(!busy&&blocked!==stat.b){stat.b=blocked;if(blocked)$('msg').innerHTML='Esta ventana bloquea los controles: no es tu adaptador.<small>Abre la página en una pestaña normal del navegador: <a style="color:#ffd21f" target="_blank" rel="noopener" href="'+LINK+'">'+LINK+'</a></small>'}}
   else if(vacio){T='Sin control en el adaptador';N='El adaptador sigue conectado. Enchufa el siguiente control.'}
@@ -634,9 +655,10 @@ function stat(){ // identidad y canal de vibración
   $('mst').textContent=s;const fa=Hid.falta();$('hidc').hidden=$('hidb').hidden=!fa;$('go').classList.toggle('p',!fa);$('mctl').style.opacity=ch||fa?1:.5;for(const b of['vB','vS','vA','vW','mi'])$(b).disabled=!ch&&!fa;$('vX').disabled=!ch;$('vN').disabled=ch!=='hid';
   $('hopt').hidden=mod==='ds4'||!(hd&&Hid.outs.length&&!sim.on);if(hd&&Hid.outs.length&&!Hid.proto())$('hopt').open=true;$('pro').value=hd?store.get('pro.'+Hid.key(),''):'';$('por').hidden=$('porl').hidden=Hid.outs.length<2;
   $('mico').hidden=!(ch&&MICOK&&!sim.on);
-  $('pick').innerHTML=sim.on?'<option>Simulación</option>':ps.length?ps.map(p=>`<option value="${p.index}"${p.index===sel?' selected':''}>${esc(ident(p.id).name)}${portOf(ps,p)?', puerto '+portOf(ps,p):''}</option>`).join(''):'<option value="">Sin control conectado</option>';
+  $('pick').innerHTML=sim.on?'<option>Simulación</option>':ps.length?(ps.some(p=>p.index===sel)?'':'<option value="">Elige un control</option>')+ps.map(p=>`<option value="${p.index}"${p.index===sel?' selected':''}>${esc(ident(p.id).name)}${portOf(ps,p)?', puerto '+portOf(ps,p):''}</option>`).join(''):'<option value="">Sin control conectado</option>';
+  if(det&&!ps.some(p=>p.id===det.id)&&!sim.on)avisa(null);
   $('d1').textContent=sim.on&&!sim.bad?'Terminar simulación':'Simular uno sano';$('d2').textContent=sim.on&&sim.bad?'Terminar simulación':'Simular uno con fallas';
-  if(on&&!busy&&(Hid.listo||sim.on||!HIDOK)&&$('msg').textContent.startsWith('Conecta el'))Hid.falta()?say(mod==='ds4'?'DualShock 4 detectado. Falta conectar sus funciones propias.':'Control detectado. Falta conectar su vibración.','Presiona '+$('hidb').textContent+', marca «'+ID.name+'» en la lista del navegador y confirma.'):say('Control detectado. Parte por el diagnóstico automático.','O presiona libremente: cada botón se marca en el esquema.');
+  if(on&&!busy&&(Hid.listo||sim.on||!HIDOK)&&$('msg').textContent.startsWith(INI))Hid.falta()?say(mod==='ds4'?'DualShock 4 detectado. Falta conectar sus funciones propias.':'Control detectado. Falta conectar su vibración.','Presiona '+$('hidb').textContent+', marca «'+ID.name+'» en la lista del navegador y confirma.'):say('Control detectado. Parte por el diagnóstico automático.','O presiona libremente: cada botón se marca en el esquema.');
 }
 function render(){dirty=false;const f=all(),bad=new Set(f.filter(x=>x.v==='falla').flatMap(x=>x.c));
   for(const c of CS){const m=M.c[c],sn=m.n>0;el[c].classList.toggle('seen',sn);el[c].classList.toggle('bad',bad.has(c));const e=cell[c];e.className=bad.has(c)?'bad':sn?'seen':'';e.lastChild.textContent=sn?m.n+(m.n>1?' pulsaciones':' pulsación')+(m.bo?', '+m.bo+(m.bo>1?' rebotes':' rebote'):''):notes.none.has(c)?'no responde':'sin probar'}
@@ -658,7 +680,7 @@ function report(f){const d=new Date(),z=x=>String(x).padStart(2,'0'),s=F.stats,L
   if($('not').value)L.push('','NOTAS',$('not').value);
   L.push('','DATOS TÉCNICOS','Controles visibles: '+(sim.on?'–':getPads().map(p=>p.id+' b'+p.buttons.length+' e'+p.axes.length).join(' | ')||'ninguno')+(gpErr?' · bloqueado: '+gpErr:'')+(self!==top?' · dentro de otra página':''),'Versión: '+VER,'Navegador: '+UA,'WebHID: '+(HIDOK?'disponible':HIDAPI?'bloqueado':'no existe'),...(mod==='ds4'?[]:['Analog: '+(M.mode==='a'?'encendido':M.mode==='d'?'apagado':'sin confirmar'),'Señal en reposo: '+(An.seen.map(x=>x.t.toFixed(1)+' s '+(x.m==='a'?'encendido':x.m==='d'?'apagado':'?')+' ['+x.h+']').join(' · ')||'–')+' · estado '+(JSON.stringify(An.V)||'–')+' · apagado '+(An.D||'–')]),'Vibración: '+(Out.ch()||'sin canal')+(Hid.dev?' · HID '+Hid.key()+' «'+Hid.dev.productName+'» protocolo '+(Hid.proto()||'desconocido')+' dispositivos '+Hid.devs.length+' salidas '+(Hid.outs.map(o=>o.id+':'+o.it.map(i=>i.n+'×'+i.z+(i.k?'c':'')).join('+')).join(' | ')||'ninguna'):'')+(Hid.dev?'\nÓrdenes de vibración: '+Sal.n+' aceptadas, última en '+Math.round(Sal.ms)+' ms, máxima '+Math.round(Sal.max)+' ms · sin respuesta '+Sal.tarde+' · rechazadas '+Sal.rech+' · canal reabierto '+Sal.reab+' · destino '+(Hid.destinos().map(o=>o.id).join(' y ')||'–')+(Hid.outs.includes(Hid.act)?' por el último botón':' sin confirmar')+(Sal.err?' · '+Sal.err:''):'')+(busca?'\nBúsqueda de vibración: '+busca:''));
   $('rep').value=L.join('\n')}
-function slow(){if(jugando)return;{const v=Out.ch()==='hid'?Sal.txt():'';if($('mev').textContent!==v){$('mev').textContent=v;$('mev').hidden=!v}}if(logDirty){$('log').innerHTML=LG.map(l=>`<li>${esc(l)}</li>`).join('')||'<li>Sin eventos.</li>';logDirty=false}
+function slow(){if(jugando||!vis)return;{const v=Out.ch()==='hid'?Sal.txt():'';if($('mev').textContent!==v){$('mev').textContent=v;$('mev').hidden=!v}}if(logDirty){$('log').innerHTML=LG.map(l=>`<li>${esc(l)}</li>`).join('')||'<li>Sin eventos.</li>';logDirty=false}
   if(cur)$('raw').textContent='Ejes\n'+cur.axes.map((v,i)=>i+': '+v.toFixed(3)).join('   ')+'\n\nBotones activos\n'+(cur.buttons.map((b,i)=>b.value?i+(b.value<1?' ('+b.value.toFixed(2)+')':''):'').filter(Boolean).join(', ')||'ninguno')+(Hid.dev?'\n\nInforme HID ('+Hid.n+' recibidos)\n'+(Hid.last||'todavía ninguno'):'');else $('raw').textContent='Sin señal.';
   if(mod==='ds4')D4.lento();if(dirty)render()}
 
@@ -674,8 +696,8 @@ $('jug').onclick=async()=>{if(busy||jugando)return;if(sim.on||!cur)return say(si
   if(!ok){fin();say('Este navegador no puede mostrar gráficos 3D.','Activa la aceleración por hardware en la configuración del navegador y recarga la página.')}else say('Control detectado.')};
 $('jug2').onclick=()=>{$('bar').scrollIntoView({block:'center'});$('jug').click()};
 $('bx').onclick=()=>{busy='stop'};$('b1').onclick=()=>answer='b1';$('b2').onclick=()=>answer='b2';
-$('reset').onclick=()=>{if(busy)return;{const m=M.mode;fresh();M.mode=m}log('Medición reiniciada');say(cur?'Medición reiniciada.':INI);stat()};
-$('pick').onchange=e=>{if(busy||sim.on)return stat();const p=getPads().find(p=>p.index===+e.target.value);if(p){Hid.act=null;choose(p)}};
+$('reset').onclick=()=>{if(busy)return;{const m=M.mode;fresh();M.mode=m}log('Medición reiniciada');say(cur?'Medición reiniciada.':INI,cur?'':VIS[vis]);stat()};
+$('pick').onchange=e=>{if(busy||sim.on)return stat();const p=getPads().find(p=>p.index===+e.target.value);if(p&&clase(p)!==vis)return ir(clase(p),p.index);if(p){Hid.act=null;choose(p)}};
 for(const[id,b]of[['d1',false],['d2',true]])$(id).onclick=()=>{if(busy)return;const off=sim.on&&sim.bad===b;Out.reset();sim.on=!off;sim.bad=b;cur=null;sel=null;if(off){ID={k:'',name:''};how='';choose(null);say(INI,'El navegador no muestra un control hasta que recibe la primera pulsación.')}else{choose({id:'Simulación',index:-1,mapping:'standard',axes:[],buttons:[]});say('Simulación en marcha.','Prueba el diagnóstico automático y la prueba guiada: el control ficticio responde solo.')}};
 $('mi').oninput=e=>{$('miv').textContent=e.target.value;const v=+e.target.value,f=mod==='ds4';if(Out.big||f&&Out.small)Out.set(Out.big?v:0,Out.small?(f?Math.max(v,2):1):0)};
 const lv=()=>+$('mi').value;
@@ -692,10 +714,11 @@ $('cp').onclick=async()=>{render();let ok=true;try{await navigator.clipboard.wri
 addEventListener('gamepadconnected',()=>setTimeout(stat,50));addEventListener('gamepaddisconnected',()=>setTimeout(stat,50));
 for(const e of['pagehide','blur'])addEventListener(e,()=>{if(!busy)Out.stop()});document.addEventListener('visibilitychange',()=>{if(document.hidden)Out.stop()});
 if(HIDOK){let t;navigator.hid.addEventListener('disconnect',e=>Hid.gone(e.device));navigator.hid.addEventListener('connect',()=>{clearTimeout(t);t=setTimeout(()=>Hid.sync(),400)})}
-for(const b of $('mod').children)b.onclick=()=>{if(busy||b.dataset.m===mod)return;if(cur&&!sim.on)return say('El esquema sigue al control conectado.','Para ver el del '+MOD[b.dataset.m].n+', conéctalo y presiona un botón en él, o desconecta este.');setMod(b.dataset.m);fresh();stat()};$('serie').onchange=e=>{serie(e.target.value);stat()};
-D4.monta($('d4'));setMod('ds2');serie('');fresh();stat();Hid.sync();setInterval(poll,4);setInterval(slow,150);setInterval(()=>cur?upd():stat(),700);draw();
+$('volver').onclick=()=>ir(null);$('det').onclick=()=>det&&ir(det.c,det.i);addEventListener('popstate',()=>ir(location.hash.slice(1),null,true));$('serie').onchange=e=>{serie(e.target.value);stat()};
+const IN=window.INICIO({$,esc,ident,clase,AD,OT,ir,getPads,permitidos:()=>Hid.per,bloqueado:()=>(getPads(),gpErr||!policy('gamepad')?LINK:'')});
+D4.monta($('d4'));setMod('ds2');serie('');fresh();Hid.sync();IN.pinta();ir(location.hash.slice(1),null,true);setInterval(inicio,250);setInterval(poll,4);setInterval(slow,150);setInterval(()=>{if(cur){upd();if(det&&!getPads().some(p=>p.id===det.id))avisa(null)}else stat()},700);draw();
 function upd(){const D=mod==='ds4'?Object.fromEntries(D4.filas()):{'Revisión':modelo2()};for(const d of $('idd').children){const k=d.firstChild.textContent,v=d.lastChild;if(D[k]&&v.textContent!==D[k])v.textContent=D[k];if(k==='Botón Analog')v.textContent=modeT();if(k==='Presión de los botones')v.textContent=prs();if(k==='Lecturas nuevas por segundo')v.textContent=M.hz?'hasta '+M.hz:'–'}}
-window.__bc={D4,get mod(){return mod},get M(){return M},get F(){return F},all,pack,PR,compile,hat,restStats,restFindings,Hid,Out,Sal,sim};
+window.__bc={D4,ir,get vis(){return vis},get mod(){return mod},get M(){return M},get F(){return F},all,pack,PR,compile,hat,restStats,restFindings,Hid,Out,Sal,sim};
 }
 </script>
 </body></html>

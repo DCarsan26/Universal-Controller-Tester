@@ -13,7 +13,7 @@ navigator.mediaDevices.getUserMedia=async()=>{const x=new AudioContext(),o=x.cre
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=CHROME,args=['--autoplay-policy=no-user-gesture-required'])
     c=b.new_context(viewport={'width':1280,'height':900},user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/150.0.0.0 Safari/537.36'); pg=c.new_page()
-    pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(FAKE+MIC); pg.goto(PAGINA.joinpath('index.html').as_uri()); pg.wait_for_timeout(300)
+    pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(FAKE+MIC); pg.goto(PAGINA.joinpath('index.html').as_uri()+'#otro'); pg.wait_for_timeout(300)
     pg.evaluate("__gp=mk('Rarisimo USB (Vendor: 1234 Product: 5678)',12,10)"); pg.wait_for_timeout(300)
     print(pg.inner_text('#idt'),'|',pg.inner_text('#idn'))
     # asistente: botones en orden i, cruceta por hat, sticks

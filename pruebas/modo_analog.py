@@ -14,7 +14,7 @@ def igual(a,b,n):
     else: mal+=1; print('MAL ',n,'| salió',a,'| se esperaba',b)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=CHROME); pg=b.new_context(viewport={'width':1280,'height':900},user_agent=UA).new_page()
-    pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(FAKE); pg.goto((AQUI.parent/'index.html').as_uri()); w=pg.wait_for_timeout; ev=pg.evaluate
+    pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(FAKE); pg.goto((AQUI.parent/'index.html').as_uri()+'#ds2'); w=pg.wait_for_timeout; ev=pg.evaluate
     def ejes(lx,ly,rx,ry,hat=3.286): ev("([a,b,c,d,h])=>{const x=__gp.axes;x[0]=a;x[1]=b;x[5]=c;x[2]=d;x[9]=h;__gp.timestamp++}",[v(lx),v(ly),v(rx),v(ry),hat]); w(30)
     luz=lambda:ev("document.getElementById('led').classList.contains('l')")
     on=lambda:sorted(ev("[...document.querySelectorAll('#pad .on')].map(e=>e.dataset.c)"))
@@ -51,7 +51,7 @@ window.est=(ejes,hat,botones,estado)=>{const x=__gp.axes;[x[0],x[1],x[5],x[2]]=e
     ctx=b.new_context(viewport={'width':1280,'height':900},user_agent=UA)
     def abrir(canal=True):
         global pg,w,ev
-        pg=ctx.new_page(); pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(FAKE+HID); pg.goto((AQUI.parent/'index.html').as_uri()); w=pg.wait_for_timeout; ev=pg.evaluate
+        pg=ctx.new_page(); pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(FAKE+HID); pg.goto((AQUI.parent/'index.html').as_uri()+'#ds2'); w=pg.wait_for_timeout; ev=pg.evaluate
         ev("__gp=mk('Twin USB Joystick (Vendor: 0810 Product: 0001)',12,10);est([127,127,127,127],-1,0,0)"); w(300)
         if canal: pg.click('#hidc'); w(200)
     def est(e,hat=-1,bot=0,st=0,ms=30): ev("a=>est(...a)",[list(e),hat,bot,st]); w(ms)

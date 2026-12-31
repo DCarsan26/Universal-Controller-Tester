@@ -30,7 +30,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path=CHROME)
     c=b.new_context(viewport={'width':1280,'height':900},user_agent=UA)
     def nueva(init=FAKE):
-        pg=c.new_page(); pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(init); pg.goto(U); pg.wait_for_timeout(300); return pg
+        pg=c.new_page(); pg.on('pageerror',lambda e:print('PAGEERR',e)); pg.add_init_script(init); pg.goto(U+'#ds2'); pg.wait_for_timeout(300); return pg
     pg=nueva(); w=pg.wait_for_timeout; ev=pg.evaluate
     def motor(btn):
         # las órdenes se repiten mientras el motor gira y la de detener se confirma: aquí interesan los cambios de cada puerto

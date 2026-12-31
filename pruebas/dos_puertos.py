@@ -10,7 +10,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k): super().__init__(*a,directory=str(PAGINA),**k)
     def log_message(s,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8765),Q); threading.Thread(target=srv.serve_forever,daemon=True).start()
-U='http://127.0.0.1:8765/index.html'
+U='http://127.0.0.1:8765/index.html#ds2'
 src=open(AQUI/'general.py').read(); FAKE=src.split("FAKE='''")[1].split("'''")[0]
 TWO=FAKE+'''
 const mk2=i=>{const g=mk('Twin USB Joystick (Vendor: 0810 Product: 0001)',12,10);g.index=i;g.axes=[-.004,-.004,-.004,0,0,-.004,0,0,0,3.286];return g};
