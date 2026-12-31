@@ -35,6 +35,27 @@ with sync_playwright() as p:
     # flujo continuo de lecturas que se corta
     abrir(False); presiona(); ev("window.fl=setInterval(()=>__gp.timestamp++,8)"); w(2600); ver(vistos()==4,'con lecturas continuas no se borra nada'); ev("clearInterval(fl)"); w(1300); ver(vistos()==0,'si el flujo se corta de golpe, el esquema queda limpio')
     abrir(False); presiona(); w(2500); ver(vistos()==4,'un adaptador que solo avisa cambios no se confunde con uno vacío')
+    # un botón que el adaptador deja marcado sin que haya control (visto con R3 en el 0810:0001)
+    marca=lambda:ev("[...document.querySelectorAll('#pad .on')].map(e=>e.dataset.c)"); R3=1<<11
+    def reloj(e=D,bot=0,ms=60): ev("a=>{est(a[0],-1,a[1],16);__gp.timestamp=performance.now()}",[list(e),bot]); w(ms)
+    for canal in (False,True):
+        abrir(False); ev("__gp=null"); w(1700); ev("b=>{nuevo();est([127,127,127,127],-1,b,16);__gp.timestamp=performance.now()}",R3); w(60)
+        if canal: pg.click('#hidc')
+        w(1500); ver(marca()==[] and vistos()==0 and 'Esperando' in pg.inner_text('#idt'),f'R3 marcado sin control: no se ve presionado ni queda contado (canal {canal})',(marca(),vistos(),pg.inner_text('#idt')))
+        ver('R3' in pg.inner_text('#msg'),'y lo explica',pg.inner_text('#msg'))
+        pg.click('#go'); w(300); ver('Primero conecta' in pg.inner_text('#msg'),'el diagnóstico no parte sin control',pg.inner_text('#msg'))
+        reloj(bot=1); ver(marca()==['tri'],'al presionar un botón de un control sano, se marca ese',marca()); reloj(); ver(marca()==[],'y se suelta')
+    # R3 marcado en el puerto 1, vacío, y un control sano en el puerto 2
+    abrir(False); ev("window.B=null;navigator.getGamepads=()=>[__gp,B];__gp=null"); w(1700); ev("()=>{nuevo();B=__gp;nuevo();B.index=1;__gp.index=0;__gp.buttons[11]={pressed:true,value:1};__gp.timestamp=B.timestamp=performance.now()}"); w(1500)
+    ev("()=>{B.buttons[2]={pressed:true,value:1};B.timestamp=performance.now()}"); w(150); ver(marca()==['cro'] and 'puerto 2' in ev("document.getElementById('pick').selectedOptions[0].textContent"),'R3 marcado en un puerto vacío no impide usar el otro',marca())
+    # el control averiado de verdad: R3 pegado y stick izquierdo temblando
+    abrir(False); reloj()
+    for i in range(130): reloj([128+(i*37)%23,127,127,127],R3,ms=40)
+    ver(marca()==['R3'],'con el control conectado y enviando lecturas, un R3 pegado sí se ve',marca()); reloj(bot=R3); w(4500); ver(marca()==[] and vistos()==1,'al sacarlo se apaga y la medición se conserva',(marca(),vistos()))
+    reloj([140,127,127,127],R3); ver(marca()==['R3'],'si vuelve la señal, vuelve a verse',marca()); ver(ev("__bc.M.c.R3.n")==1,'sin contar una pulsación de más',ev("__bc.M.c.R3.n"))
+    abrir(False); reloj(); reloj(bot=1,ms=2500); ver(marca()==['tri'],'mantener un botón un par de segundos no lo apaga',marca()); reloj()
+    # lecturas continuas con un stick que tiembla: el corte también se nota
+    abrir(False); presiona(); ev("window.fl=setInterval(()=>{window.i=(window.i||0)+1;if(i%4==0)__gp.axes[0]=.02*(i%5);__gp.timestamp++},8)"); w(3500); ver(vistos()==4,'temblor con lecturas continuas: no se borra nada',vistos()); ev("clearInterval(fl)"); w(1300); ver(vistos()==0,'y al cortarse, queda limpio',vistos())
     # gesto Select + Start
     abrir(); presiona(); est(bot=(1<<8)|(1<<9),ms=2200); ver('Medición nueva' in pg.inner_text('#msg') and vistos()==0,'Select + Start por dos segundos limpia el esquema',(vistos(),pg.inner_text('#msg'))); est(ms=200); ver(vistos()==0,'y soltarlos no los marca')
     # golpecito al encender Analog
