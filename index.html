@@ -40,7 +40,7 @@ section,section.w{padding-block:44px}
 #id dl{margin:10px 0 0;display:grid;gap:7px;font-size:14px;line-height:1.35}
 #id dt{color:var(--mute)}#id dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 #idt{font-size:26px;line-height:1.1;font-weight:700}
-#idn{font-size:14px;line-height:1.45;margin-top:6px}#ser{margin-top:12px;font-size:14px;line-height:1.45}#ser select{width:100%;margin:4px 0 6px;padding:0 10px}
+#idn{font-size:14px;line-height:1.45;margin-top:6px}#ser{margin-top:12px;font-size:14px;line-height:1.45}#ser summary{cursor:pointer;padding:6px 0;font-weight:700}#ser p{color:var(--mute);margin-bottom:8px}#ser select{width:100%;margin:4px 0 8px;padding:0 10px}
 .sc{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;font-size:14px}
 .sc svg{width:112px;height:112px;display:block}
 .sc .m{font-size:16px;white-space:pre-line}
@@ -79,7 +79,7 @@ section,section.w{padding-block:44px}
 <div id="stage">
 <div id="id"><div id="idt" class="t">DualShock 2</div><p id="idn">Esperando el control.</p>
 <dl id="idd"></dl>
-<div id="ser" hidden><label for="serie">Serie del DualShock 2</label><select id="serie"><option value="">Sin revisar</option><option value="A">Letra A</option><option value="H">Letra H</option><option value="M">Letra M</option></select><p id="serx"></p></div></div>
+<details id="ser" hidden><summary>Identificar la revisión</summary><p>El adaptador no transmite el modelo ni la revisión: un DualShock original, un DualShock 2 y un clon se ven igual. La serie se lee en la etiqueta trasera y queda en el informe.</p><label for="serie">Letra de la etiqueta</label><select id="serie"><option value="">Sin revisar</option><option value="A">Letra A</option><option value="H">Letra H</option><option value="M">Letra M</option></select><p id="serx"></p></details></div>
 
 <div id="mid"><svg id="pad" viewBox="-40 -112 1460 1000" role="img" aria-label="Foto del control con los botones activos resaltados">
 <defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d51"/><stop offset=".18" stop-color="#24262a"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient>
@@ -600,7 +600,7 @@ function draw(){requestAnimationFrame(draw);if(jugando)return;
   $('led')?.classList.toggle('l',!!ST&&M.mode==='a');if(mod==='ds4')D4.pinta(ST);
 }
 // La presión analógica es lo único que delata a un DualShock 2 a través de un adaptador: el DualShock original no la tiene.
-const modelo2=()=>sim.on?'Simulado':M.press?'DualShock 2 o compatible: sus botones miden presión':'Sin confirmar: el adaptador no lo informa';
+const conPS2=()=>sim.on||!!AD[ID.k],modelo2=()=>(sim.on?'Simulada':M.press?'DualShock 2 o compatible, porque mide presión':ser?'':'El adaptador no la informa')+(ser?(sim.on||M.press?'. ':'')+'Serie '+ser+', según la etiqueta':'');
 function stat(){ // identidad y canal de vibración
   const k=ID.k,ad=AD[k],on=!!cur||sim.on,ch=on?Out.ch():null;let T=MOD[mod].n,N='Esperando el control.',rows=[];
   if(on){
@@ -608,12 +608,12 @@ function stat(){ // identidad y canal de vibración
     else if(mod==='ds4'){N='Conectado directo, sin adaptador. Para probar otro, desenchufa este o mantén Share + Options dos segundos: el esquema queda limpio.'}
     else if(OT[k]){T=OT[k];N='Reconocido. Todavía no tiene esquema propio, así que se muestra sobre el del DualShock 2.'}
     else if(ad?.g){T='Control tipo DualShock';N='Este chip se usa tanto en adaptadores de PS2 como en controles USB genéricos, y por USB no se distinguen.'}
-    else if(ad){T='DualShock 2';N='Conectado por un adaptador de PS1/PS2, que no informa el modelo ni la revisión: un DualShock original o un clon se verían igual. Para probar otro, desenchufa este o mantén Select + Start dos segundos: el esquema queda limpio.'}
+    else if(ad){T='DualShock 2';N='Conectado por un adaptador de PS1/PS2. Para probar otro, desenchufa este o mantén Select + Start dos segundos.'}
     else if(/xinput|xbox/i.test(ID.name)){T='Control compatible con Xbox';N='Puede ser un adaptador que se presenta como control de Xbox. Si es un DualShock 4, cierra DS4Windows o desactiva Steam Input y vuelve a conectarlo: así disfrazado no se ven sus funciones ni su revisión.'}
     else{T='Control no catalogado';N='Funciona con una asignación supuesta. Si los botones salen cambiados, usa Reasignar botones y pega el informe en el chat con Claude para sumarlo al catálogo.'}
     rows=[['Dispositivo USB',sim.on?'Ninguno':(ad?ad.n:ID.name)+(k?' ['+k+']':'')],['Asignación de botones',how],['Botón Analog',modeT()],['Presión de los botones',prs()],['Lecturas nuevas por segundo',M.hz?'hasta '+M.hz:'–']];
-    if(mod==='ds4')rows=[...D4.filas(),...rows.filter(r=>!/Analog|Presión/.test(r[0]))];else if(!OT[k])rows.splice(1,0,['Modelo',modelo2()],['Serie',ser?'Letra '+ser+', leída en la etiqueta':'No llega por USB: elígela aquí abajo'])}
-  $('ser').hidden=!on||mod!=='ds2'||!!OT[k]&&!sim.on;for(const b of $('mod').children)b.disabled=!!cur&&!sim.on||!!busy;
+    if(mod==='ds4')rows=[...D4.filas(),...rows.filter(r=>!/Analog|Presión/.test(r[0]))];else if(conPS2())rows.splice(1,0,['Revisión',modelo2()])}
+  $('ser').hidden=!on||mod!=='ds2'||!conPS2();for(const b of $('mod').children)b.disabled=!!busy;
   const ps=sim.on?[]:getPads(),blocked=!!gpErr||!policy('gamepad');
   if(!on){N=blocked?'Esta ventana no permite leer controles.':ps.length?'Control visible, esperando señal.':'Esperando el control.';
     rows=[['Lectura de controles en esta ventana',blocked?'Bloqueada':'Permitida'],['Controles que entrega el navegador',String(ps.length)],['Página activa',document.hasFocus()?'Sí':'No: haz clic sobre ella']];
@@ -650,7 +650,7 @@ function report(f){const d=new Date(),z=x=>String(x).padStart(2,'0'),s=F.stats,L
   L.push('UNIVERSAL CONTROLLER TESTER · '+(sim.on?'SIMULACIÓN, no es un control real':'informe de unidad'),'Fecha: '+z(d.getDate())+'-'+z(d.getMonth()+1)+'-'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes()));
   if($('lab').value)L.push('Unidad: '+$('lab').value);
   L.push('Control: '+$('idt').textContent,'Dispositivo: '+(sim.on?'simulado':cur?.id||'ninguno'),'Asignación: '+(how||'–')+' · botones '+(cur?.buttons.length??0)+' · ejes '+(cur?.axes.length??0));
-  if(cur||sim.on)L.push(...(mod==='ds4'?D4.informe():['Modelo: '+modelo2(),'Serie: '+(ser?'letra '+ser+', leída en la etiqueta trasera':'sin revisar; el adaptador no la transmite')]));L.push('');
+  if(cur||sim.on)L.push(...(mod==='ds4'?D4.informe():conPS2()?['Revisión: '+modelo2()]:[]));L.push('');
   L.push('HALLAZGOS');if(!f.length)L.push('Sin mediciones.');const K={falla:'[FALLA]',aviso:'[AVISO]',info:'[PENDIENTE]',ok:'[BIEN]'};f.forEach(x=>L.push(K[x.v]+' '+x.t+'. '+x.d));
   L.push('','BOTONES (pulsaciones / rebotes)',CS.map(c=>nm(c)+' '+M.c[c].n+'/'+M.c[c].bo).join(' · '));
   if(s&&F.rest.length)L.push('','STICKS EN REPOSO (centro 128)','Izquierdo X '+s.ax[0].med+' Y '+s.ax[1].med+' oscilación '+Math.max(s.ax[0].pp,s.ax[1].pp)+' · Derecho X '+s.ax[2].med+' Y '+s.ax[3].med+' oscilación '+Math.max(s.ax[2].pp,s.ax[3].pp));
@@ -692,9 +692,9 @@ $('cp').onclick=async()=>{render();let ok=true;try{await navigator.clipboard.wri
 addEventListener('gamepadconnected',()=>setTimeout(stat,50));addEventListener('gamepaddisconnected',()=>setTimeout(stat,50));
 for(const e of['pagehide','blur'])addEventListener(e,()=>{if(!busy)Out.stop()});document.addEventListener('visibilitychange',()=>{if(document.hidden)Out.stop()});
 if(HIDOK){let t;navigator.hid.addEventListener('disconnect',e=>Hid.gone(e.device));navigator.hid.addEventListener('connect',()=>{clearTimeout(t);t=setTimeout(()=>Hid.sync(),400)})}
-for(const b of $('mod').children)b.onclick=()=>{if(busy||cur&&!sim.on)return;setMod(b.dataset.m);fresh();stat()};$('serie').onchange=e=>{serie(e.target.value);stat()};
+for(const b of $('mod').children)b.onclick=()=>{if(busy||b.dataset.m===mod)return;if(cur&&!sim.on)return say('El esquema sigue al control conectado.','Para ver el del '+MOD[b.dataset.m].n+', conéctalo y presiona un botón en él, o desconecta este.');setMod(b.dataset.m);fresh();stat()};$('serie').onchange=e=>{serie(e.target.value);stat()};
 D4.monta($('d4'));setMod('ds2');serie('');fresh();stat();Hid.sync();setInterval(poll,4);setInterval(slow,150);setInterval(()=>cur?upd():stat(),700);draw();
-function upd(){const D=mod==='ds4'?Object.fromEntries(D4.filas()):{'Modelo':modelo2()};for(const d of $('idd').children){const k=d.firstChild.textContent,v=d.lastChild;if(D[k]&&v.textContent!==D[k])v.textContent=D[k];if(k==='Botón Analog')v.textContent=modeT();if(k==='Presión de los botones')v.textContent=prs();if(k==='Lecturas nuevas por segundo')v.textContent=M.hz?'hasta '+M.hz:'–'}}
+function upd(){const D=mod==='ds4'?Object.fromEntries(D4.filas()):{'Revisión':modelo2()};for(const d of $('idd').children){const k=d.firstChild.textContent,v=d.lastChild;if(D[k]&&v.textContent!==D[k])v.textContent=D[k];if(k==='Botón Analog')v.textContent=modeT();if(k==='Presión de los botones')v.textContent=prs();if(k==='Lecturas nuevas por segundo')v.textContent=M.hz?'hasta '+M.hz:'–'}}
 window.__bc={D4,get mod(){return mod},get M(){return M},get F(){return F},all,pack,PR,compile,hat,restStats,restFindings,Hid,Out,Sal,sim};
 }
 </script>

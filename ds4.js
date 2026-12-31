@@ -277,5 +277,7 @@ return{SVG,VB,es,esId,bt,salidas,paquete,oye,monta,pinta,lento,limpia,filas,info
   st:()=>({b:{...S.b},a:[...S.a]}),
   abre(l){devs=l.filter(es);act=devs[0]||null;S=null;cal=null;if(L)L.p=false;for(const d of devs)ficha(d).catch(e=>log('DualShock 4: '+e.message))},
   cierra(d){devs=d?devs.filter(x=>x!==d):[];if(!devs.includes(act)){ult=act&&datos.get(act)||ult;act=devs[0]||null;S=null;cal=act&&datos.get(act)?.cal||null}if(!devs.length){vol=null;L=null;lz=''}},
-  apaga(){S=null;L=null;lz=''},esquema(){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox',VB);e.innerHTML=SVG.replace(/ (id|data-c)="[^"]*"/g,(m,a)=>a==='id'&&/"(ct|cl|cr|cu|gk)"/.test(m)?m:'');return e},
+  apaga(){S=null;L=null;lz=''},// Copia quieta del esquema, sin marcas, para el menú del juego. Lleva sus colores puestos porque fuera de #pad no valen los estilos.
+  esquema(){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox',VB);e.setAttribute('role','img');e.setAttribute('aria-label','Control DualShock 4');e.innerHTML=SVG;e.querySelectorAll('#tq,#luz2,#mB,#mS,.f,.pz,.nv,.ha,[id^=k]').forEach(x=>x.remove());
+    e.querySelectorAll('.key').forEach(x=>{x.style.fill='url(#gk)'});e.querySelector('.ba').style.fill='#2b2e33';e.querySelectorAll('text').forEach(x=>{x.style.cssText='font:700 30px "Saira Semi Condensed","Arial Narrow",sans-serif;fill:#fff;text-anchor:middle'});e.querySelectorAll('[data-c]').forEach(x=>x.removeAttribute('data-c'));['luz','capl','capr'].forEach(k=>e.querySelector('#'+k)?.removeAttribute('id'));return e},
   get S(){return S},get T(){return T},get V(){return V},get L(){return L},get act(){return act},info,set CA(v){CA=v},placa,lee,crc,NOTA,corriente}};

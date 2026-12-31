@@ -12,7 +12,15 @@ Qué hace:
 - Arma un informe por unidad para copiar.
 - Limpia el esquema al desenchufar un control, o al mantener Select + Start dos segundos, para probar el siguiente.
 
-El piloto es el DualShock 2 con adaptador USB. Hay 28 adaptadores en el catálogo.
+## Controles con esquema propio
+
+| | DualShock 2 | DualShock 4 |
+|---|---|---|
+| Conexión | Adaptador USB, 28 en el catálogo | Cable USB, Bluetooth o adaptador inalámbrico de Sony |
+| Pruebas propias | Botón Analog, formatos de vibración por adaptador | Panel táctil, sensores de movimiento, gatillos, barra de luz, parlante, audífonos, micrófono, batería |
+| Revisión | No llega por USB: se anota la letra de la etiqueta trasera (A, H o M) | Generación (CUH-ZCT1 o ZCT2), placa JDM, firmware y firma de Sony |
+
+La placa del DualShock 4 se deduce de la versión de hardware que declara su firmware. La autenticidad se comprueba con un desafío al azar que el control firma con un certificado de Sony.
 
 ## Out of Control!
 
@@ -29,12 +37,15 @@ Brave, Chrome o Edge en un computador. La vibración por adaptador usa WebHID, q
 - `index.html`: el tester completo, sin compilación.
 - `juego.js` y `juego/`: el juego. Se carga solo al abrirlo. Modelos, texturas, sonido y música se generan por código.
 - `lib/three.js`: versión reducida de three.js 0.188, con licencia MIT (`lib/three-LICENSE.txt`).
-- `ds2.jpg`: foto del control.
+- `ds4.js`: esquema, lectura directa y pruebas del DualShock 4.
+- `ds2.jpg`: foto del DualShock 2. La del DualShock 4 se pide a Wikimedia Commons; si no carga, queda la silueta.
 - `pruebas/`: pruebas automáticas con Playwright y adaptadores simulados.
 
 ## Créditos
 
-- Foto: [«DualShock2.png»](https://commons.wikimedia.org/wiki/File:DualShock2.png), de Alphathon, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recortada. `ds2.jpg` conserva esa licencia, sea cual sea la del código.
+- Foto del DualShock 4: [Sebastiaan Broekhoven, ITEagle Europe](https://commons.wikimedia.org/wiki/File:Sony_DualShock_4_wireless_controller_for_PlayStation_4_(black)_-_top_view.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), recortada.
+- Protocolo del DualShock 4: `hid-playstation` del kernel de Linux y SDL; tabla de placas, [dualshock-tools](https://github.com/dualshock-tools/dualshock-tools.github.io) (MIT); verificación de la firma, a partir de [WebHID-DS4](https://github.com/hcodes/WebHID-DS4) de Denis Seleznev (MIT); sonido por Bluetooth, [DS4AudioStreamer](https://github.com/nefarius/DS4AudioStreamer) (MIT) y psdevwiki.
+- Foto del DualShock 2: [«DualShock2.png»](https://commons.wikimedia.org/wiki/File:DualShock2.png), de Alphathon, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), recortada. `ds2.jpg` conserva esa licencia, sea cual sea la del código.
 - Tipografía del juego y base del logo: Slackey, de Font Diner (Sideshow), licencia Apache 2.0 (`juego/medios/slackey-LICENSE.txt`).
 - Asignaciones de botones: SDL_GameControllerDB.
 - Protocolos de vibración: controladores HID del kernel de Linux.
